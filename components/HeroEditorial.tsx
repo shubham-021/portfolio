@@ -47,7 +47,7 @@ export default function HeroEditorial() {
                 {!isWide && (
                   <PlyArtifact
                     artifact="hero"
-                    size={[42, 40]}
+                    size={[84, 80]}
                     scale={2}
                     autoSpin={0.26}
                     defaultYaw={0.62}
@@ -116,12 +116,13 @@ export default function HeroEditorial() {
           >
             <PlyArtifact
               artifact="hero"
-              size={[42, 40]}
+              size={[84, 80]}
               scale={7}
               autoSpin={0.26}
               defaultYaw={0.62}
               label="Interactive 2.5D workstation with hidden PCB circuit layer inside"
               className="min-h-[260px] lg:min-h-[290px]"
+              canvasClassName="w-[294px] max-w-full h-auto"
             />
           </motion.div>
         )}

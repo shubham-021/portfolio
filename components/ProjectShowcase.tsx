@@ -172,8 +172,8 @@ export default function ProjectShowcase() {
                 >
                   <PlyArtifact
                     artifact={activeProject.id}
-                    size={[38, 36]}
-                    scale={6}
+                    size={[76, 72]}
+                    scale={3}
                     autoSpin={0.32}
                     defaultYaw={0.7}
                     label={`Interactive 2.5D voxel model for ${activeProject.title}`}
@@ -206,7 +206,7 @@ export default function ProjectShowcase() {
                   {!isWide && (
                     <PlyArtifact
                       artifact={activeProject.id}
-                      size={[38, 36]}
+                      size={[76, 72]}
                       scale={2}
                       autoSpin={0.32}
                       defaultYaw={0.7}

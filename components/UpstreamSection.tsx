@@ -23,40 +23,23 @@ export default function UpstreamSection() {
     return c.status === filter;
   });
 
-  const mergedCount = contributions.filter((c) => c.status === 'merged').length;
-  const openCount = contributions.filter((c) => c.status === 'open').length;
-
   return (
     <section
       id="upstream"
       className="py-16 sm:py-24 lg:py-28 border-t border-zinc-200/50 dark:border-zinc-800/60"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-            <span className="size-1.5 rounded-full bg-[#B8525C] dark:bg-[#C94D59]" />
-            <span>04 / Upstream &amp; Activity</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
-            Open source{' '}
-            <span className="font-serif italic font-normal text-zinc-500 dark:text-zinc-400">
-              contributions
-            </span>
-            .
-          </h2>
+      <div className="flex flex-col gap-3 mb-10">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+          <span className="size-1.5 rounded-full bg-[#B8525C] dark:bg-[#C94D59]" />
+          <span>04 / Upstream &amp; Activity</span>
         </div>
-
-        <div className="flex items-center gap-3 text-xs font-mono text-zinc-500">
-          <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-            <span className="size-1.5 rounded-full bg-[#4668A8] dark:bg-[#527ED1]" />
-            {mergedCount} Merged
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
+          Open source{' '}
+          <span className="font-serif italic font-normal text-zinc-500 dark:text-zinc-400">
+            contributions
           </span>
-          <span className="text-zinc-300 dark:text-zinc-700">·</span>
-          <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-            <span className="size-1.5 rounded-full bg-[#B8525C] dark:bg-[#C94D59]" />
-            {openCount} In Review
-          </span>
-        </div>
+          .
+        </h2>
       </div>
 
       <div className="flex flex-col gap-12">

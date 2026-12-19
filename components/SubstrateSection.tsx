@@ -69,7 +69,7 @@ export default function SubstrateSection() {
                 <PlyArtifact
                   ref={cubeRef}
                   artifact="substrate"
-                  size={[38, 38]}
+                  size={[76, 76]}
                   scale={2}
                   autoSpin={0.22}
                   defaultYaw={0.55}
@@ -124,8 +124,8 @@ export default function SubstrateSection() {
             <PlyArtifact
               ref={cubeRef}
               artifact="substrate"
-              size={[38, 38]}
-              scale={6}
+              size={[76, 76]}
+              scale={3}
               autoSpin={0.22}
               defaultYaw={0.55}
               label="5-layer CS fundamentals voxel cube separating hardware, C, OS, DBMS, and compilers"

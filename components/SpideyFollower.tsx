@@ -12,8 +12,10 @@ const FOLLOW_DISTANCE = 32;
 const IDLE_DELAY_MS = 220;
 const SHOOT_MS = 340;
 const DROP_MS = 520;
-const SPRITE_SIZE: [number, number] = [34, 48];
-const SPRITE_SCALE = 2;
+const RETURN_MIN_MS = 480;
+const RETURN_MAX_MS = 950;
+const SPRITE_SIZE: [number, number] = [68, 96];
+const SPRITE_SCALE = 1;
 const SQUASH = 0.68;
 const SPACING = 1;
 
@@ -21,9 +23,9 @@ const PERCH_RIGHT_OFFSET = 104;
 const PERCH_HANG_LEN = 46;
 const PERCH_HANG_LEN_COMPACT = 30;
 const PERCH_DROP_PX = 48;
-const PERCH_BOOT_VOXEL: [number, number, number] = [5.5, 5.5, 0.5];
+const PERCH_BOOT_VOXEL: [number, number, number] = [11.5, 11.5, 1.5];
 
-type Phase = 'perched' | 'dropping' | 'idle' | 'shooting' | 'swinging';
+type Phase = 'perched' | 'dropping' | 'idle' | 'shooting' | 'swinging' | 'returning';
 
 function clamp(v: number, lo: number, hi: number): number {
   return v < lo ? lo : v > hi ? hi : v;
@@ -88,6 +90,7 @@ export function SpideyFollower() {
   const [isFollowing, setIsFollowing] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const webSvgRef = useRef<SVGSVGElement>(null);
   const webGroupRef = useRef<SVGGElement>(null);
   const webOutlineRef = useRef<SVGPathElement>(null);
   const webCoreRef = useRef<SVGPathElement>(null);
@@ -95,6 +98,7 @@ export function SpideyFollower() {
   const ctrlRef = useRef<SpriteStackController | null>(null);
   const phaseRef = useRef<Phase>('perched');
   const activateRef = useRef<(() => void) | null>(null);
+  const recallRef = useRef<(() => void) | null>(null);
   const { resolvedTheme } = useTheme();
   const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const isDark = isMounted ? resolvedTheme === 'dark' : true;
@@ -103,11 +107,12 @@ export function SpideyFollower() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const wrapper = wrapperRef.current;
+    const webSvg = webSvgRef.current;
     const webGroup = webGroupRef.current;
     const webOutline = webOutlineRef.current;
     const webCore = webCoreRef.current;
     const webDot = webDotRef.current;
-    if (!canvas || !wrapper || !webGroup || !webOutline || !webCore || !webDot) return;
+    if (!canvas || !wrapper || !webSvg || !webGroup || !webOutline || !webCore || !webDot) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const standVol = getPlyArtifactVolume('spidey');
@@ -161,6 +166,10 @@ export function SpideyFollower() {
     let facing: 1 | -1 = 1;
     let dropStartRoll = Math.PI;
     let dropStartPitch = -0.22;
+    let returnStartYaw = -0.22;
+    let returnStartPitch = 0;
+    let returnStartRoll = 0;
+    let returnMs = RETURN_MIN_MS;
 
     let curYaw = -0.22;
     let curPitch = -0.22;
@@ -218,6 +227,8 @@ export function SpideyFollower() {
       posY -= window.scrollY;
       wrapper.style.position = 'fixed';
       wrapper.style.transform = `translate3d(${posX - widthPx / 2}px, ${posY - heightPx / 2}px, 0)`;
+      webSvg.style.position = 'fixed';
+      webSvg.style.height = '100%';
 
       if (prefersReduced) {
         phase = 'idle';
@@ -248,8 +259,68 @@ export function SpideyFollower() {
       setIsFollowing(true);
     };
 
+    recallRef.current = () => {
+      if (phase === 'perched' || phase === 'returning') return;
+
+      if (prefersReduced) {
+        phase = 'perched';
+        phaseRef.current = 'perched';
+        posX = perchAnchorX;
+        posY = perchHangLen;
+        curYaw = -0.22;
+        curPitch = -0.22;
+        curRoll = Math.PI;
+        wrapper.style.position = 'absolute';
+        wrapper.style.transform = `translate3d(${posX - widthPx / 2}px, ${posY - heightPx / 2}px, 0)`;
+        webSvg.style.position = 'absolute';
+        webSvg.style.height = '180px';
+        ctrl.update({
+          volume: standVol,
+          shadow: false,
+          yaw: curYaw,
+          pitch: curPitch,
+          roll: curRoll,
+        });
+        lastRenderedYaw = curYaw;
+        lastRenderedPitch = curPitch;
+        lastRenderedRoll = curRoll;
+        setIsFollowing(false);
+        return;
+      }
+
+      startX = posX;
+      startY = posY;
+      returnStartYaw = curYaw;
+      returnStartPitch = curPitch;
+      returnStartRoll = curRoll;
+      const targetX = perchAnchorX - window.scrollX;
+      const targetY = perchHangLen - window.scrollY;
+      const travelDist = Math.hypot(targetX - startX, targetY - startY);
+      returnMs = clamp(travelDist * 2.4, RETURN_MIN_MS, RETURN_MAX_MS);
+      phase = 'returning';
+      phaseRef.current = 'returning';
+      phaseStart = performance.now();
+      ctrl.update({
+        volume: swingVol,
+        shadow: false,
+        yaw: curYaw,
+        pitch: curPitch,
+        roll: curRoll,
+      });
+      lastRenderedYaw = curYaw;
+      lastRenderedPitch = curPitch;
+      lastRenderedRoll = curRoll;
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        recallRef.current?.();
+      }
+    };
+
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
 
     let rafId = 0;
 
@@ -302,6 +373,66 @@ export function SpideyFollower() {
           lastRenderedYaw = curYaw;
           lastRenderedPitch = 0;
           lastRenderedRoll = 0;
+        }
+      } else if (phase === 'returning') {
+        const elapsed = now - phaseStart;
+        const t = clamp(elapsed / returnMs, 0, 1);
+        const eased = easeInOutSine(t);
+        const targetX = perchAnchorX - window.scrollX;
+        const targetY = perchHangLen - window.scrollY;
+        const ceilY = -window.scrollY - 2;
+
+        posX = startX + (targetX - startX) * eased;
+        posY = startY + (targetY - startY) * eased;
+        curYaw = returnStartYaw + (-0.22 - returnStartYaw) * eased;
+        curPitch = returnStartPitch + (-0.22 - returnStartPitch) * eased;
+        curRoll = returnStartRoll + (Math.PI - returnStartRoll) * eased;
+
+        const [handX, handY] = projectVoxelToScreen(
+          swingVol,
+          SPIDEY_HAND_VOXELS.swing,
+          posX,
+          posY,
+          curYaw,
+          curPitch,
+          curRoll
+        );
+        const midX = (handX + targetX) * 0.5;
+        const midY = (handY + ceilY) * 0.5;
+        drawWeb(handX, handY, targetX, ceilY, midX, midY, false);
+
+        if (t >= 1) {
+          phase = 'perched';
+          phaseRef.current = 'perched';
+          posX = perchAnchorX;
+          posY = perchHangLen;
+          curYaw = -0.22;
+          curPitch = -0.22;
+          curRoll = Math.PI;
+          wrapper.style.position = 'absolute';
+          webSvg.style.position = 'absolute';
+          webSvg.style.height = '180px';
+          ctrl.update({
+            volume: standVol,
+            shadow: false,
+            yaw: curYaw,
+            pitch: curPitch,
+            roll: curRoll,
+          });
+          lastRenderedYaw = curYaw;
+          lastRenderedPitch = curPitch;
+          lastRenderedRoll = curRoll;
+          const [bootX, bootY] = projectVoxelToScreen(
+            standVol,
+            PERCH_BOOT_VOXEL,
+            posX,
+            posY,
+            curYaw,
+            curPitch,
+            curRoll
+          );
+          drawWeb(bootX, bootY, perchAnchorX, -2, (bootX + perchAnchorX) * 0.5, bootY * 0.5, false);
+          setIsFollowing(false);
         }
       } else if (phase === 'idle') {
         const dx = mouseX - posX;
@@ -461,7 +592,9 @@ export function SpideyFollower() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('keydown', onKeyDown);
       activateRef.current = null;
+      recallRef.current = null;
       hideWeb();
       ctrl.destroy();
       ctrlRef.current = null;
@@ -475,7 +608,8 @@ export function SpideyFollower() {
     const airborne =
       phaseRef.current === 'perched' ||
       phaseRef.current === 'dropping' ||
-      phaseRef.current === 'swinging';
+      phaseRef.current === 'swinging' ||
+      phaseRef.current === 'returning';
     ctrlRef.current.update({
       outline: styles.outline,
       shadow: airborne ? false : styles.shadow,
@@ -486,9 +620,14 @@ export function SpideyFollower() {
     activateRef.current?.();
   };
 
+  const handleRecall = () => {
+    recallRef.current?.();
+  };
+
   return (
     <>
       <svg
+        ref={webSvgRef}
         aria-hidden="true"
         className={`${
           isFollowing ? 'fixed inset-0 h-full' : 'absolute top-0 left-0 h-[180px]'
@@ -522,39 +661,53 @@ export function SpideyFollower() {
 
       <button
         type="button"
-        onClick={handleActivate}
-        aria-label="Click to make Spidey follow your cursor"
-        className={`hidden min-[1120px]:flex absolute top-[54px] right-[140px] z-[2147483647] items-center gap-1.5 text-right select-none cursor-pointer transition-opacity duration-300 group ${
-          isFollowing ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        }`}
+        onClick={isFollowing ? handleRecall : handleActivate}
+        aria-label={
+          isFollowing
+            ? 'Press Escape or click to send Spidey back'
+            : 'Click to make Spidey follow your cursor'
+        }
+        className="hidden min-[1120px]:flex absolute top-[54px] right-[140px] z-[2147483647] items-center gap-1.5 text-right select-none cursor-pointer transition-opacity duration-300 group"
       >
         <span className="font-hand text-[20px] leading-[1.05] text-zinc-600 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-zinc-50 -rotate-6 inline-block transition-colors whitespace-nowrap">
-          click here to make
-          <br />
-          spidey follow you
+          {isFollowing ? (
+            <>
+              press esc to send
+              <br />
+              spidey back
+            </>
+          ) : (
+            <>
+              click here to make
+              <br />
+              spidey follow you
+            </>
+          )}
         </span>
-        <svg
-          width="38"
-          height="24"
-          viewBox="0 0 38 24"
-          fill="none"
-          aria-hidden="true"
-          className="text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors shrink-0 mt-1"
-        >
-          <path
-            d="M2 8 C 12 4, 24 8, 34 16"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M28 17 L 35 17 L 33 10"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        {!isFollowing && (
+          <svg
+            width="38"
+            height="24"
+            viewBox="0 0 38 24"
+            fill="none"
+            aria-hidden="true"
+            className="text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors shrink-0 mt-1"
+          >
+            <path
+              d="M2 8 C 12 4, 24 8, 34 16"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M28 17 L 35 17 L 33 10"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        )}
       </button>
 
       {!isFollowing && (
