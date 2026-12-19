@@ -1,43 +1,37 @@
 'use client';
 
 import React from 'react';
-import AmbientBackground from '@/components/AmbientBackground';
+import BackgroundV1 from '@/components/BackgroundV1';
 import NavigationDock from '@/components/NavigationDock';
+import { PixelThemeToggle } from '@/components/PixelThemeToggle';
+import { SpideyFollower } from '@/components/SpideyFollower';
 import HeroEditorial from '@/components/HeroEditorial';
 import StackMatrix from '@/components/StackMatrix';
 import ProjectShowcase from '@/components/ProjectShowcase';
 import SubstrateSection from '@/components/SubstrateSection';
 import UpstreamSection from '@/components/UpstreamSection';
 import FooterEditorial from '@/components/FooterEditorial';
-import BackgroundV1 from '@/components/BackgroundV1';
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen text-foreground overflow-x-hidden selection:bg-zinc-500/20 selection:text-foreground">
+    <div className="relative min-h-screen text-foreground overflow-x-hidden selection:bg-[#4668A8]/20 selection:text-foreground">
       <BackgroundV1 />
 
-      {/* Floating Dynamic Navigation Capsule */}
       <NavigationDock />
 
-      {/* Main Content Flow */}
-      <main className="relative z-10 flex flex-col">
-        {/* Section 00: Overview & Hero */}
-        <HeroEditorial />
+      <PixelThemeToggle />
 
-        {/* Section 01: Core Technologies (Moved to top per request) */}
-        <StackMatrix />
+      <SpideyFollower />
 
-        {/* Section 02: Selected Projects */}
-        <ProjectShowcase />
-
-        {/* Section 03: CS Substrate & GATE */}
-        <SubstrateSection />
-
-        {/* Section 04: Upstream Contributions & GitHub Activity */}
-        <UpstreamSection />
-
-        {/* Section 05: Contact & Colophon */}
-        <FooterEditorial />
+      <main className="relative z-10 lg:pl-52 xl:pl-56">
+        <div className="w-full max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16 flex flex-col">
+          <HeroEditorial />
+          <StackMatrix />
+          <ProjectShowcase />
+          <SubstrateSection />
+          <UpstreamSection />
+          <FooterEditorial />
+        </div>
       </main>
     </div>
   );

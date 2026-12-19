@@ -52,7 +52,7 @@ export default memo(function CoreSystems() {
           {/* One-liner */}
           <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground font-mono">
             <Terminal className="size-3.5 text-foreground shrink-0" />
-            <span>&gt; I don&apos;t just use abstractions — I need to know what&apos;s underneath.</span>
+            <span>&gt; I like knowing what&apos;s underneath the abstraction.</span>
           </div>
 
           {/* Core Subjects Grid */}

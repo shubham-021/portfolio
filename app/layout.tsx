@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Caveat } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
@@ -20,9 +20,15 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+const caveat = Caveat({
+  variable: "--font-caveat",
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "Shubham Singh — Systems & Applied AI Engineer",
-  description: "Portfolio of Shubham Singh. Systems thinker, GATE CS qualifier, upstream contributor to vercel/ai, and creator of Relay, Once, and Gloo.",
+  title: "Shubham Singh | Systems & Applied AI Engineer",
+  description: "Portfolio of Shubham Singh. Fullstack and systems engineer, GATE CS qualifier, contributor to vercel/ai, and creator of Relay, Once, and Gloo.",
   icons: {
     icon: "/icon.png",
   },
@@ -36,7 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} font-sans antialiased bg-background text-foreground selection:bg-emerald-500/20 selection:text-emerald-300 min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${caveat.variable} font-sans antialiased bg-background text-foreground selection:bg-emerald-500/20 selection:text-emerald-300 min-h-screen`}
       >
         <ThemeProvider
           attribute="class"

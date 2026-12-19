@@ -1,15 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import {
-  Github,
-  Twitter,
-  Mail,
-  Copy,
-  Check,
-  ArrowUp,
-  MapPin,
-} from 'lucide-react';
+import { Github, Twitter, Mail, Copy, Check, ArrowUp } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function FooterEditorial() {
@@ -19,10 +11,10 @@ export default function FooterEditorial() {
     navigator.clipboard.writeText('shubham.arka@gmail.com');
     setCopied(true);
     confetti({
-      particleCount: 35,
-      spread: 60,
-      origin: { y: 0.9 },
-      colors: ['#71717a', '#a1a1aa', '#e4e4e7'],
+      particleCount: 30,
+      spread: 55,
+      origin: { y: 0.88 },
+      colors: ['#B8525C', '#4668A8', '#a1a1aa'],
     });
     setTimeout(() => setCopied(false), 2000);
   }, []);
@@ -32,100 +24,89 @@ export default function FooterEditorial() {
   };
 
   return (
-    <footer id="contact" className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full border-t border-zinc-200/60 dark:border-zinc-800/60">
-      <div className="flex flex-col gap-8">
-        {/* Contact Invitation Card */}
-        <div className="p-6 sm:p-8 rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-950/60 backdrop-blur-xl shadow-lg shadow-zinc-950/2 dark:shadow-black/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8">
-          <div className="max-w-xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500 block mb-2">
-              Connect
+    <footer
+      id="contact"
+      className="pt-16 pb-10 sm:pt-24 sm:pb-14 border-t border-zinc-200/50 dark:border-zinc-800/60"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-8 sm:gap-10 lg:gap-16 items-end pb-10 sm:pb-14">
+        <div className="flex flex-col gap-3 max-w-xl">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+            <span className="size-1.5 rounded-full bg-[#4668A8] dark:bg-[#527ED1]" />
+            <span>05 / Connect</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
+            Get in{' '}
+            <span className="font-serif italic font-normal text-zinc-500 dark:text-zinc-400">
+              touch
             </span>
-            <h2 className="text-3xl sm:text-4xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
-              Let&apos;s build something{' '}
-              <span className="font-serif italic font-normal text-zinc-500 dark:text-zinc-400">
-                meaningful
-              </span>
-              .
-            </h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 font-sans mt-3 font-light leading-relaxed">
-              Open to engineering opportunities, systems challenges, and fullstack collaborations.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
-            <button
-              onClick={copyEmail}
-              className="flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="size-4" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="size-4" />
-                  <span>Copy Email</span>
-                </>
-              )}
-            </button>
-
-            <a
-              href="mailto:shubham.arka@gmail.com"
-              className="flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs text-zinc-900 dark:text-zinc-100 hover:border-zinc-500 transition-colors"
-            >
-              <Mail className="size-4 text-zinc-400" />
-              <span>Direct Mail</span>
-            </a>
-          </div>
+            .
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 font-light leading-relaxed mt-1">
+            Open to engineering roles, interesting problems, and open source work.
+          </p>
         </div>
 
-        {/* Footer Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 font-mono text-xs text-zinc-500">
-          <div className="flex items-center gap-4">
-            <span className="text-zinc-900 dark:text-zinc-200 font-medium">Shubham Singh</span>
-            <span>•</span>
-            <span className="flex items-center gap-1 text-zinc-400">
-              <MapPin className="size-3" />
-              India (IST)
-            </span>
-          </div>
+        <div className="flex flex-wrap lg:justify-end gap-3">
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            {copied ? (
+              <>
+                <Check className="size-3.5" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="size-3.5" />
+                <span>Copy Email</span>
+              </>
+            )}
+          </button>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/shubham-021"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-              title="GitHub"
-            >
-              <Github className="size-4" />
-            </a>
+          <a
+            href="mailto:shubham.arka@gmail.com"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 font-mono text-xs text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition-colors"
+          >
+            <Mail className="size-3.5 text-zinc-400" />
+            <span>Direct Mail</span>
+          </a>
+        </div>
+      </div>
 
-            <a
-              href="https://x.com/ShubhamArka"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-              title="Twitter / X"
-            >
-              <Twitter className="size-4" />
-            </a>
-
-            <button
-              onClick={scrollToTop}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-              title="Scroll to top"
-            >
-              <span>Top</span>
-              <ArrowUp className="size-3.5" />
-            </button>
-          </div>
+      <div className="pt-6 border-t border-zinc-200/50 dark:border-zinc-800/50 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-zinc-500">
+        <div className="hidden md:block text-[11px] text-zinc-400 dark:text-zinc-500">
+          Set in Instrument Serif &amp; Geist · 2.5D sprites by ply2d
         </div>
 
-        {/* Colophon */}
-        <div className="text-center font-mono text-[11px] text-zinc-400 dark:text-zinc-600 pt-4 border-t border-zinc-100 dark:border-zinc-900">
-          Designed with spatial discipline • Typography set in <span className="text-zinc-600 dark:text-zinc-400">Instrument Serif</span> &amp; <span className="text-zinc-600 dark:text-zinc-400">Geist</span>
+        <div className="flex items-center gap-2">
+          <a
+            href="https://github.com/shubham-021"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="p-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          >
+            <Github className="size-4" />
+          </a>
+          <a
+            href="https://x.com/ShubhamArka"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Twitter / X"
+            className="p-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          >
+            <Twitter className="size-4" />
+          </a>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+          >
+            <span>Top</span>
+            <ArrowUp className="size-3.5" />
+          </button>
         </div>
       </div>
     </footer>

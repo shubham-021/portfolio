@@ -35,11 +35,13 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
 
                 const result = await response.json();
 
-                const transformedData: ContributionDay[] = result.contributions.map((day: any) => ({
-                    date: day.date,
-                    count: day.count,
-                    level: day.level,
-                }));
+                const transformedData: ContributionDay[] = result.contributions.map(
+                    (day: { date: string; count: number; level: number }) => ({
+                        date: day.date,
+                        count: day.count,
+                        level: day.level,
+                    })
+                );
 
                 setData(transformedData);
             } catch (err) {
@@ -85,10 +87,8 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
             )}
 
             {!isLoading && data.length > 0 && (
-                <div className="flex flex-col gap-3 min-w-max mx-auto">
-                    {/* Relative grid container for precise tooltip anchoring */}
+                <div className="flex flex-col gap-3 min-w-max lg:mx-auto">
                     <div ref={gridRef} className="relative flex flex-col pt-1">
-                        {/* Month labels */}
                         <div className="relative h-5 select-none pointer-events-none mb-3">
                             {monthLabels.map(({ month, index }) => (
                                 <span
@@ -101,7 +101,6 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
                             ))}
                         </div>
 
-                        {/* Contribution grid */}
                         <div className="flex gap-0.75">
                             {weeks.map((week, weekIndex) => (
                                 <div key={weekIndex} className="flex flex-col gap-0.75">
@@ -116,7 +115,6 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
                             ))}
                         </div>
 
-                        {/* Tooltip positioned directly above cell within grid coordinates */}
                         {hoveredDay && (
                             <div
                                 className="absolute z-50 pointer-events-none -translate-x-1/2 -translate-y-full px-2.5 py-1.5 rounded-lg border border-zinc-700/80 dark:border-zinc-300/80 bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-950 shadow-xl text-[11px] font-mono whitespace-nowrap"
@@ -134,8 +132,7 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
                         )}
                     </div>
 
-                    {/* Footer: Legend & Total Count */}
-                    <div className="flex items-center justify-between gap-4 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60 text-xs font-mono text-zinc-500 dark:text-zinc-400">
                         <div>
                             <span>{data.reduce((sum, day) => sum + day.count, 0)} contributions in the last year</span>
                         </div>
@@ -146,7 +143,7 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
                                 {[0, 1, 2, 3, 4].map((level) => (
                                     <div
                                         key={level}
-                                        className={cn('size-2.5 rounded-xs', getLevelColor(level))}
+                                        className={cn('size-2.5 rounded-xs', getLevelColor(level, level % 2 === 1))}
                                     />
                                 ))}
                             </div>
@@ -157,6 +154,18 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
             )}
         </div>
     );
+}
+
+function hashDateTone(dateStr: string): boolean {
+    let h = 2166136261;
+    for (let i = 0; i < dateStr.length; i++) {
+        h ^= dateStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x85ebca6b);
+    h ^= h >>> 13;
+    return ((h >>> 0) % 2) === 0;
 }
 
 function ContributionCell({
@@ -170,11 +179,13 @@ function ContributionCell({
         return <div className="size-3" />;
     }
 
+    const isBlue = hashDateTone(day.date);
+
     return (
         <div
             className={cn(
                 'size-3 rounded-xs cursor-pointer transition-colors duration-150 hover:ring-1 hover:ring-zinc-400 dark:hover:ring-zinc-200',
-                getLevelColor(day.level)
+                getLevelColor(day.level, isBlue)
             )}
             onMouseEnter={(e) => onHover(day, e.currentTarget)}
             onMouseLeave={() => onHover(null, null)}
@@ -182,24 +193,41 @@ function ContributionCell({
     );
 }
 
-function getLevelColor(level: number): string {
-    const colors = {
+function getLevelColor(level: number, isBlue = false): string {
+    const red = {
         light: [
-            'bg-zinc-200/70 border border-zinc-300/40', // Level 0
-            'bg-zinc-300', // Level 1
-            'bg-zinc-400', // Level 2
-            'bg-zinc-600', // Level 3
-            'bg-zinc-900', // Level 4
+            'bg-zinc-200/70 border border-zinc-300/40',
+            'bg-[#E5AEB3]',
+            'bg-[#D07A82]',
+            'bg-[#B34E58]',
+            'bg-[#8C2B34]',
         ],
         dark: [
-            'dark:bg-zinc-900/80 dark:border dark:border-zinc-800/80', // Level 0
-            'dark:bg-zinc-800', // Level 1
-            'dark:bg-zinc-700', // Level 2
-            'dark:bg-zinc-500', // Level 3
-            'dark:bg-zinc-200', // Level 4
+            'dark:bg-zinc-900/80 dark:border dark:border-zinc-800/80',
+            'dark:bg-[#4A1C22]',
+            'dark:bg-[#6E262E]',
+            'dark:bg-[#993640]',
+            'dark:bg-[#C94D59]',
         ],
     };
-    return `${colors.light[level]} ${colors.dark[level]}`;
+    const blue = {
+        light: [
+            'bg-zinc-200/70 border border-zinc-300/40',
+            'bg-[#AEBEE0]',
+            'bg-[#7892C7]',
+            'bg-[#4A6AA8]',
+            'bg-[#2B4882]',
+        ],
+        dark: [
+            'dark:bg-zinc-900/80 dark:border dark:border-zinc-800/80',
+            'dark:bg-[#1B2B4A]',
+            'dark:bg-[#263F70]',
+            'dark:bg-[#375A9E]',
+            'dark:bg-[#527ED1]',
+        ],
+    };
+    const palette = isBlue ? blue : red;
+    return `${palette.light[level]} ${palette.dark[level]}`;
 }
 
 function organizeIntoWeeks(data: ContributionDay[]): (ContributionDay | null)[][] {

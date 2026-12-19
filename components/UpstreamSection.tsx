@@ -27,221 +27,184 @@ export default function UpstreamSection() {
   const openCount = contributions.filter((c) => c.status === 'open').length;
 
   return (
-    <section id="upstream" className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
-      {/* Section Header */}
-      <div className="flex flex-col gap-2.5 mb-6 border-b border-zinc-200/60 dark:border-zinc-800/60 pb-4">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-          <span className="size-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500" />
-          <span>Upstream &amp; Activity</span>
-        </div>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
+    <section
+      id="upstream"
+      className="py-16 sm:py-24 lg:py-28 border-t border-zinc-200/50 dark:border-zinc-800/60"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+            <span className="size-1.5 rounded-full bg-[#B8525C] dark:bg-[#C94D59]" />
+            <span>04 / Upstream &amp; Activity</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
             Open source{' '}
             <span className="font-serif italic font-normal text-zinc-500 dark:text-zinc-400">
               contributions
             </span>
             .
           </h2>
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-            <span className="font-medium text-zinc-700 dark:text-zinc-300">{mergedCount} Merged</span>
-            <span>•</span>
-            <span className="font-medium text-zinc-700 dark:text-zinc-300">{openCount} In Review</span>
-          </div>
+        </div>
+
+        <div className="flex items-center gap-3 text-xs font-mono text-zinc-500">
+          <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
+            <span className="size-1.5 rounded-full bg-[#4668A8] dark:bg-[#527ED1]" />
+            {mergedCount} Merged
+          </span>
+          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
+            <span className="size-1.5 rounded-full bg-[#B8525C] dark:bg-[#C94D59]" />
+            {openCount} In Review
+          </span>
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 sm:gap-7">
-        {/* GitHub Contribution Heatmap Card */}
-        <div className="p-5 sm:p-6 rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-950/60 backdrop-blur-xl shadow-lg shadow-zinc-950/2 dark:shadow-black/20 flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800/60 pb-4">
+      <div className="flex flex-col gap-12">
+        <div className="p-4 sm:p-6 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white/45 dark:bg-zinc-950/45 backdrop-blur-md flex flex-col gap-4">
+          <div className="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800/60 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="size-8 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400">
-                <GitCommit className="size-4" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold font-sans text-zinc-900 dark:text-zinc-100">
-                  GitHub Activity
-                </h3>
-                <span className="text-xs font-mono text-zinc-400 dark:text-zinc-500">@shubham-021 // rolling annual commit graph</span>
-              </div>
+              <GitCommit className="size-4 text-zinc-500 dark:text-zinc-400" />
+              <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                GitHub Activity
+              </span>
+              <span className="hidden sm:inline text-xs font-mono text-zinc-400 dark:text-zinc-500">
+                @shubham-021
+              </span>
             </div>
             <a
               href="https://github.com/shubham-021"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 flex items-center gap-1 transition-colors"
+              className="text-xs font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 inline-flex items-center gap-1 transition-colors"
             >
-              <span>Inspect Profile</span>
+              <span>View Profile</span>
               <ExternalLink className="size-3" />
             </a>
           </div>
 
-          <div className="w-full py-2">
+          <div className="w-full py-1">
             <GitHubContributionChart username="shubham-021" />
           </div>
         </div>
 
-        {/* Upstream PRs Log */}
         <div className="flex flex-col gap-5">
-          {/* Header & Filter Row */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200/70 dark:border-zinc-800/70 pb-3">
             <div>
               <h3 className="text-lg font-sans font-medium text-zinc-900 dark:text-zinc-100">
                 Pull Requests &amp; Patches
               </h3>
-              <p className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
+              <p className="text-xs font-mono text-zinc-400 dark:text-zinc-500 mt-0.5">
                 Bugfixes and features upstreamed to Vercel AI SDK and Mem0
               </p>
             </div>
 
-            {/* Filter Pills */}
-            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs">
               {(['all', 'merged', 'open', 'closed'] as const).map((status) => (
                 <button
                   key={status}
+                  type="button"
                   onClick={() => setFilter(status)}
                   className={cn(
-                    'px-3 py-1 rounded-lg capitalize transition-colors cursor-pointer',
+                    'relative pb-1 capitalize transition-colors cursor-pointer',
                     filter === status
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-100 font-semibold shadow-xs'
-                      : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      ? 'text-zinc-950 dark:text-zinc-50 font-medium'
+                      : 'text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                   )}
                 >
                   {status}
+                  {filter === status && (
+                    <motion.span
+                      layoutId="prFilterUnderline"
+                      className="absolute inset-x-0 -bottom-0.5 sm:-bottom-[13px] h-[2px] bg-[#9E3F48] dark:bg-[#C94D59]"
+                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                    />
+                  )}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* PR Items List */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col">
             {filteredContributions.map((pr) => {
               const isExpanded = expandedId === pr.id;
-
               return (
-                <motion.div
+                <div
                   key={pr.id}
-                  layout="position"
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-950/60 overflow-hidden transition-colors duration-200 hover:border-zinc-300 dark:hover:border-zinc-700"
+                  className="border-b border-zinc-200/60 dark:border-zinc-800/60"
                 >
-                  {/* PR Header Button */}
                   <button
                     type="button"
                     onClick={() => setExpandedId(isExpanded ? null : pr.id)}
                     aria-expanded={isExpanded}
-                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer select-none group"
+                    className="w-full text-left py-4 flex items-start justify-between gap-4 cursor-pointer group"
                   >
                     <div className="flex items-start gap-3.5 flex-1 min-w-0">
-                      {/* PR Status Icon */}
-                      <div className="mt-0.5 shrink-0">
+                      <span className="mt-1 shrink-0">
                         {pr.status === 'merged' && (
-                          <div className="size-7 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200">
-                            <GitMerge className="size-4" />
-                          </div>
+                          <GitMerge className="size-4 text-[#4668A8] dark:text-[#527ED1]" />
                         )}
                         {pr.status === 'open' && (
-                          <div className="size-7 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200">
-                            <GitPullRequest className="size-4" />
-                          </div>
+                          <GitPullRequest className="size-4 text-[#B8525C] dark:text-[#C94D59]" />
                         )}
                         {pr.status === 'closed' && (
-                          <div className="size-7 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500">
-                            <GitPullRequestClosed className="size-4" />
-                          </div>
+                          <GitPullRequestClosed className="size-4 text-zinc-400 dark:text-zinc-500" />
                         )}
-                      </div>
+                      </span>
 
-                      {/* PR Title & Metadata */}
                       <div className="flex-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] mb-1">
+                          <span className="text-zinc-700 dark:text-zinc-300 font-medium">
                             {pr.repo}
                           </span>
-                          <span className="text-xs font-mono text-zinc-400">{pr.issue}</span>
-                          <span
-                            className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400"
-                          >
-                            {pr.status}
-                          </span>
+                          <span className="text-zinc-400">{pr.issue}</span>
+                          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                          <span className="uppercase text-[10px] text-zinc-500">{pr.status}</span>
                         </div>
-
                         <h4 className="text-sm font-sans font-medium text-zinc-900 dark:text-zinc-100 leading-snug group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
-                          {pr.title}
+                          {pr.title.trim()}
                         </h4>
                       </div>
                     </div>
 
-                    {/* Expand Indicator */}
-                    <div className="flex items-center gap-2 shrink-0 text-zinc-400 mt-0.5">
-                      <span className="text-xs font-mono text-zinc-400 hidden sm:inline">{pr.date}</span>
-                      <motion.div
+                    <div className="flex items-center gap-3 shrink-0 text-zinc-400 mt-1">
+                      <span className="text-xs font-mono hidden sm:inline">{pr.date}</span>
+                      <motion.span
                         animate={{ rotate: isExpanded ? 180 : 0 }}
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200 transition-colors"
+                        transition={{ duration: 0.2 }}
                       >
                         <ChevronDown className="size-4" />
-                      </motion.div>
+                      </motion.span>
                     </div>
                   </button>
 
-                  {/* Expanded Technical Explanation */}
                   <AnimatePresence initial={false}>
                     {isExpanded && (
                       <motion.div
                         key={`content-${pr.id}`}
                         initial={{ height: 0, opacity: 0 }}
-                        animate={{
-                          height: 'auto',
-                          opacity: 1,
-                          transition: {
-                            height: {
-                              duration: 0.3,
-                              ease: [0.04, 0.62, 0.23, 0.98],
-                            },
-                            opacity: {
-                              duration: 0.22,
-                              delay: 0.06,
-                            },
-                          },
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                          transition: {
-                            height: {
-                              duration: 0.24,
-                              ease: [0.04, 0.62, 0.23, 0.98],
-                            },
-                            opacity: {
-                              duration: 0.12,
-                            },
-                          },
-                        }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-zinc-200/60 dark:border-zinc-800/60 bg-zinc-50/40 dark:bg-zinc-900/30 p-4 sm:p-5">
-                          <div className="text-xs sm:text-sm font-sans text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4">
+                        <div className="pl-7 pb-5 pr-2 flex flex-col gap-3 max-w-[68ch]">
+                          <p className="text-xs sm:text-sm font-sans text-zinc-600 dark:text-zinc-300 leading-relaxed font-light">
                             {pr.description}
-                          </div>
-
-                          <div className="flex items-center justify-between pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60 font-mono text-xs">
-                            <span className="text-zinc-400">Submitted: {pr.date}</span>
-                            <a
-                              href={pr.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-zinc-900 dark:text-zinc-100 hover:underline font-medium"
-                            >
-                              <span>Inspect on GitHub</span>
-                              <ExternalLink className="size-3" />
-                            </a>
-                          </div>
+                          </p>
+                          <a
+                            href={pr.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-900 dark:text-zinc-100 hover:underline w-fit"
+                          >
+                            <span>View on GitHub</span>
+                            <ExternalLink className="size-3" />
+                          </a>
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </motion.div>
+                </div>
               );
             })}
           </div>
