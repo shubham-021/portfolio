@@ -13,7 +13,6 @@ const GitHubStats = memo(function GitHubStats() {
     const [expandedId, setExpandedId] = useState<number | null>(null);
 
     const handleToggle = useCallback((id: number) => {
-        // If clicking the already-open card, close it. Otherwise open the clicked one.
         setExpandedId(prev => prev === id ? null : id);
     }, []);
 

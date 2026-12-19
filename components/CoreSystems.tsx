@@ -24,7 +24,6 @@ export default memo(function CoreSystems() {
   return (
     <section className="relative flex flex-col items-center font-mono border-b border-border">
       <div className="flex max-w-4xl relative flex-1 w-full flex-col pt-10 pb-12 gap-6 px-4">
-        {/* Header Spec Sheet */}
         <header className="flex flex-row justify-between items-end gap-8 px-0 w-full">
           <div>
             <div className="flex whitespace-nowrap items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground mb-2">
@@ -42,20 +41,17 @@ export default memo(function CoreSystems() {
           </div>
         </header>
 
-        {/* Divider Line & Content */}
         <div
           className={cn(
             'w-full flex flex-col gap-6 pt-2',
             "relative before:content-[''] before:absolute before:pointer-events-none before:top-0 before:w-screen before:h-px before:bg-border before:left-1/2 before:-translate-x-1/2 before:z-50"
           )}
         >
-          {/* One-liner */}
           <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground font-mono">
             <Terminal className="size-3.5 text-foreground shrink-0" />
             <span>&gt; I like knowing what&apos;s underneath the abstraction.</span>
           </div>
 
-          {/* Core Subjects Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">
             {CORE_SUBJECTS.map((subject, index) => {
               const Icon = subject.icon;
@@ -75,21 +71,17 @@ export default memo(function CoreSystems() {
                     'shadow-xs hover:shadow-md hover:shadow-foreground/5'
                   )}
                 >
-                  {/* Corner Accent Ticks */}
                   <span className="absolute top-1.5 right-1.5 size-1.5 border-t border-r border-border group-hover:border-foreground/70 transition-colors" />
                   <span className="absolute bottom-1.5 left-1.5 size-1.5 border-b border-l border-border group-hover:border-foreground/70 transition-colors" />
 
-                  {/* Index */}
                   <span className="absolute top-1.5 left-2 text-[10px] font-mono text-muted-foreground/40 group-hover:text-muted-foreground/70 transition-colors">
                     {indexStr}
                   </span>
 
-                  {/* Icon */}
                   <div className="p-2 rounded-lg border border-border bg-background/60 group-hover:border-foreground/40 transition-colors">
                     <Icon className="size-5 text-foreground" />
                   </div>
 
-                  {/* Subject Name */}
                   <span className="text-[11px] sm:text-xs font-medium text-text/90 text-center leading-tight">
                     {subject.name}
                   </span>

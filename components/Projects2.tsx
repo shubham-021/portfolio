@@ -18,10 +18,7 @@ export default function Projects2() {
             <StarsBackground /> */}
             {/* <HeroLayoutGuides /> */}
 
-            {/* Projects Layout - Visible on all screens */}
             <div className="flex max-w-4xl relative flex-1 w-full flex-col pt-10 gap-5">
-                
-                {/* Header Spec Sheet */}
                 <header className="flex flex-row justify-between items-end gap-8 px-4">
                   <div>
                     <div className="flex whitespace-nowrap items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground mb-2">

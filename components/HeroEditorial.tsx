@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Github, Twitter, Mail, ArrowDown } from 'lucide-react';
 import { PlyArtifact } from './PlyArtifact';
+import { HeroStoryCanvas } from './HeroStoryCanvas';
 import { useMinWidth } from '@/lib/useMinWidth';
 
 export default function HeroEditorial() {
@@ -17,7 +18,7 @@ export default function HeroEditorial() {
       <div
         className={
           isWide
-            ? 'grid grid-cols-[1.3fr_0.95fr] gap-12 lg:gap-16 items-center'
+            ? 'grid grid-cols-[1.08fr_1fr] gap-4 lg:gap-6 items-center'
             : 'flex flex-col gap-7'
         }
       >
@@ -112,18 +113,9 @@ export default function HeroEditorial() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center justify-center lg:pt-4"
+            className="pointer-events-none flex items-center justify-start lg:pt-4 -ml-10 lg:-ml-14 xl:-ml-16"
           >
-            <PlyArtifact
-              artifact="hero"
-              size={[84, 80]}
-              scale={7}
-              autoSpin={0.26}
-              defaultYaw={0.62}
-              label="Interactive 2.5D workstation with hidden PCB circuit layer inside"
-              className="min-h-[260px] lg:min-h-[290px]"
-              canvasClassName="w-[294px] max-w-full h-auto"
-            />
+            <HeroStoryCanvas className="w-full max-w-[468px] h-auto block" />
           </motion.div>
         )}
       </div>

@@ -284,6 +284,167 @@ export function buildDailyLogVolume(): Volume {
   return v.build({ normals: true, name: 'dailylog-stack' });
 }
 
+export function buildDevNotesVolume(): Volume {
+  const v = createVolume(36, 36, 20, { name: 'devnotes-binder' });
+
+  v.fillBox(8, 2, 1, 27, 3, 2, STEEL, MAT_CHROME);
+  v.fillBox(10, 2, 2, 14, 3, 2, COBALT_BRIGHT, MAT_SATIN);
+  v.fillBox(6, 2, 1, 7, 3, 2, CRIMSON_BRIGHT, MAT_SATIN);
+  v.fillBox(28, 2, 1, 29, 2, 1, BRASS, MAT_CHROME);
+  v.set(30, 2, 1, CHARCOAL, MAT_MATTE);
+
+  v.fillBox(6, 6, 0, 29, 31, 2, CHARCOAL, MAT_MATTE);
+  v.fillBox(6, 6, 0, 7, 31, 2, GRAPHITE, MAT_MATTE);
+
+  const SAGE_BRIGHT: Color3 = [68, 142, 108];
+  v.fillBox(28, 8, 4, 33, 11, 6, CRIMSON_BRIGHT, MAT_SATIN);
+  v.fillBox(28, 13, 4, 33, 16, 6, COBALT_BRIGHT, MAT_SATIN);
+  v.fillBox(28, 18, 4, 33, 21, 6, BRASS, MAT_SATIN);
+  v.fillBox(28, 23, 4, 33, 26, 6, SAGE_BRIGHT, MAT_SATIN);
+
+  v.fillBox(7, 7, 3, 28, 30, 10, PAPER, MAT_MATTE);
+  for (let z = 4; z <= 9; z += 2) {
+    v.fillBox(28, 7, z, 28, 30, z, PAPER_EDGE, MAT_MATTE);
+    v.fillBox(7, 30, z, 28, 30, z, PAPER_EDGE, MAT_MATTE);
+    v.fillBox(7, 7, z, 28, 7, z, PAPER_EDGE, MAT_MATTE);
+  }
+
+  v.fillBox(15, 30, 3, 17, 32, 10, CRIMSON, MAT_MATTE);
+  v.fillBox(15, 32, 1, 17, 34, 3, CRIMSON_BRIGHT, MAT_SATIN);
+  v.clear(16, 34, 1).clear(16, 34, 2).clear(16, 34, 3);
+  v.clear(15, 34, 2).clear(15, 34, 3).clear(17, 34, 2).clear(17, 34, 3);
+  v.clear(15, 33, 3).clear(16, 33, 3).clear(17, 33, 3);
+
+  v.fillBox(6, 6, 11, 29, 31, 13, SLATE, MAT_SATIN);
+  v.fillBox(6, 6, 3, 7, 31, 13, GRAPHITE, MAT_MATTE);
+  v.fillBox(6, 6, 14, 29, 6, 14, BONE_DARK, MAT_MATTE);
+  v.fillBox(6, 31, 14, 29, 31, 14, BONE_DARK, MAT_MATTE);
+  v.fillBox(29, 6, 14, 29, 31, 14, BONE_DARK, MAT_MATTE);
+
+  v.fillBox(9, 8, 14, 26, 8, 14, BRASS, MAT_CHROME);
+
+  v.fillBox(9, 11, 14, 26, 27, 15, GRAPHITE, MAT_MATTE);
+  v.fillBox(10, 12, 15, 25, 26, 15, SCREEN_DARK, MAT_GLASS);
+
+  v.set(11, 13, 15, CRIMSON_BRIGHT, MAT_SATIN, true);
+  v.set(13, 13, 15, BRASS, MAT_SATIN, true);
+  v.set(15, 13, 15, COBALT_BRIGHT, MAT_SATIN, true);
+
+  v.fillBox(11, 16, 15, 14, 16, 15, COBALT_BRIGHT, MAT_SATIN, true);
+  v.fillBox(16, 16, 15, 22, 16, 15, PAPER, MAT_SATIN, true);
+  v.fillBox(13, 18, 15, 18, 18, 15, CRIMSON_BRIGHT, MAT_SATIN, true);
+  v.fillBox(20, 18, 15, 23, 18, 15, BRASS, MAT_SATIN, true);
+  v.fillBox(13, 20, 15, 21, 20, 15, PAPER, MAT_SATIN, true);
+  v.fillBox(23, 20, 15, 24, 20, 15, COBALT_BRIGHT, MAT_SATIN, true);
+  v.fillBox(11, 22, 15, 15, 22, 15, COBALT_BRIGHT, MAT_SATIN, true);
+  v.fillBox(17, 22, 15, 21, 22, 15, [156, 184, 230], MAT_SATIN, true);
+  v.fillBox(11, 24, 15, 16, 24, 15, BRASS, MAT_SATIN, true);
+  v.fillBox(18, 24, 15, 20, 24, 15, CRIMSON_BRIGHT, MAT_SATIN, true);
+
+  for (const ry of [9, 15, 21, 27]) {
+    v.fillBox(3, ry, 1, 7, ry + 1, 1, STEEL, MAT_CHROME);
+    v.fillBox(3, ry, 15, 7, ry + 1, 15, STEEL, MAT_CHROME);
+    v.fillBox(7, ry, 14, 7, ry + 1, 14, STEEL, MAT_CHROME);
+    v.fillBox(3, ry, 2, 3, ry + 1, 14, STEEL, MAT_CHROME);
+  }
+
+  return v.build({ normals: true, name: 'devnotes-binder' });
+}
+
+export function buildRacoonVolume(): Volume {
+  const v = createVolume(36, 36, 14, { name: 'racoon-trackpad' });
+  const TRACKPAD_TOP: Color3 = [22, 23, 27];
+  const PAW_WHITE: Color3 = [240, 238, 232];
+  const GROOVE: Color3 = [42, 44, 52];
+
+  const inSquircle = (x: number, y: number): boolean => {
+    const cx = 17.5;
+    const cy = 17.5;
+    const dx = Math.abs(x - cx);
+    const dy = Math.abs(y - cy);
+    if (dx > 14.5 || dy > 14.5) return false;
+    const r = 5.5;
+    const qx = Math.max(dx - (14.5 - r), 0);
+    const qy = Math.max(dy - (14.5 - r), 0);
+    return qx * qx + qy * qy <= r * r;
+  };
+
+  for (let y = 3; y <= 32; y++) {
+    for (let x = 3; x <= 32; x++) {
+      if (!inSquircle(x, y)) continue;
+      v.set(x, y, 0, GRAPHITE, MAT_MATTE);
+      v.fillBox(x, y, 1, x, y, 2, STEEL, MAT_CHROME);
+      v.fillBox(x, y, 3, x, y, 8, CHARCOAL, MAT_SATIN);
+      v.set(x, y, 9, TRACKPAD_TOP, MAT_GLASS);
+    }
+  }
+
+  for (const [fx, fy] of [
+    [8, 8],
+    [26, 8],
+    [8, 26],
+    [26, 26],
+  ]) {
+    v.fillBox(fx, fy, 0, fx + 1, fy + 1, 0, SLATE, MAT_MATTE);
+  }
+
+  for (let y = 3; y <= 32; y++) {
+    for (let x = 3; x <= 32; x++) {
+      if (!inSquircle(x, y)) continue;
+      const isEdge =
+        !inSquircle(x - 1, y) ||
+        !inSquircle(x + 1, y) ||
+        !inSquircle(x, y - 1) ||
+        !inSquircle(x, y + 1);
+      if (isEdge) {
+        v.set(x, y, 9, STEEL, MAT_CHROME);
+      }
+    }
+  }
+
+  v.fillBox(7, 7, 3, 28, 28, 4, PCB_GREEN, MAT_MATTE);
+  v.fillBox(8, 8, 4, 27, 8, 4, COBALT_BRIGHT, MAT_SATIN);
+  v.fillBox(8, 27, 4, 27, 27, 4, COBALT_BRIGHT, MAT_SATIN);
+  v.fillBox(8, 8, 4, 8, 27, 4, COBALT_BRIGHT, MAT_SATIN);
+  v.fillBox(27, 8, 4, 27, 27, 4, COBALT_BRIGHT, MAT_SATIN);
+  v.fillBox(10, 13, 5, 25, 15, 6, BRASS, MAT_CHROME);
+  v.fillBox(10, 20, 5, 25, 22, 6, BRASS, MAT_CHROME);
+  v.fillBox(16, 16, 5, 19, 19, 6, CRIMSON_BRIGHT, MAT_SATIN, true);
+  v.fillBox(13, 10, 4, 22, 10, 4, BRASS, MAT_CHROME);
+  v.fillBox(13, 25, 4, 22, 25, 4, BRASS, MAT_CHROME);
+
+  v.fillBox(5, 11, 9, 6, 24, 9, GROOVE, MAT_MATTE);
+  v.fillBox(5, 13, 10, 6, 19, 10, COBALT_BRIGHT, MAT_SATIN, true);
+
+  v.fillBox(29, 11, 9, 30, 24, 9, GROOVE, MAT_MATTE);
+  v.fillBox(29, 16, 10, 30, 22, 10, CRIMSON_BRIGHT, MAT_SATIN, true);
+
+  v.fillBox(11, 28, 9, 24, 29, 9, GROOVE, MAT_MATTE);
+  v.fillBox(14, 28, 10, 21, 29, 10, BONE, MAT_SATIN, true);
+
+  v.fillBox(13, 5, 9, 22, 6, 9, GROOVE, MAT_MATTE);
+  v.fillBox(16, 5, 10, 19, 6, 10, STEEL, MAT_CHROME);
+
+  const paintPill = (x0: number, y0: number, x1: number, y1: number) => {
+    v.fillBox(x0, y0, 10, x1, y1, 10, PAW_WHITE, MAT_SATIN);
+    v.clear(x0, y0, 10).clear(x1, y0, 10).clear(x0, y1, 10).clear(x1, y1, 10);
+  };
+
+  paintPill(10, 13, 12, 17);
+  paintPill(14, 10, 16, 15);
+  paintPill(19, 10, 21, 15);
+  paintPill(23, 13, 25, 17);
+
+  v.fillBox(15, 18, 10, 20, 18, 10, PAW_WHITE, MAT_SATIN);
+  v.fillBox(13, 19, 10, 22, 19, 10, PAW_WHITE, MAT_SATIN);
+  v.fillBox(12, 20, 10, 23, 23, 10, PAW_WHITE, MAT_SATIN);
+  v.fillBox(13, 24, 10, 16, 24, 10, PAW_WHITE, MAT_SATIN);
+  v.fillBox(19, 24, 10, 22, 24, 10, PAW_WHITE, MAT_SATIN);
+  v.clear(12, 23, 10).clear(23, 23, 10);
+
+  return v.build({ normals: true, name: 'racoon-trackpad' });
+}
+
 export function buildSubstrateVolume(): Volume {
   const v = createVolume(32, 32, 36, { name: 'substrate-cube' });
 
@@ -475,6 +636,8 @@ export type PlyArtifactId =
   | 'relay'
   | 'gloo'
   | 'dailylog'
+  | 'devnotes'
+  | 'racoon'
   | 'substrate'
   | 'spidey'
   | 'spidey-swing';
@@ -501,6 +664,12 @@ export function getPlyArtifactVolume(id: PlyArtifactId): Volume {
       break;
     case 'dailylog':
       vol = buildDailyLogVolume();
+      break;
+    case 'devnotes':
+      vol = buildDevNotesVolume();
+      break;
+    case 'racoon':
+      vol = buildRacoonVolume();
       break;
     case 'substrate':
       vol = buildSubstrateVolume();

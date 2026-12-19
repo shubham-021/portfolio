@@ -27,8 +27,8 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Shubham Singh | Systems & Applied AI Engineer",
-  description: "Portfolio of Shubham Singh. Fullstack and systems engineer, GATE CS qualifier, contributor to vercel/ai, and creator of Relay, Once, and Gloo.",
+  title: "Portfolio",
+  description: "Portfolio of Shubham Singh. Fullstack and systems engineer",
   icons: {
     icon: "/icon.png",
   },

@@ -14,30 +14,35 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PlyArtifact, type PlyArtifactHandle } from './PlyArtifact';
+import { SubstrateStoryCanvas } from './SubstrateStoryCanvas';
 import { useMinWidth } from '@/lib/useMinWidth';
 
 interface SubstrateItem {
   id: string;
   name: string;
   icon: React.ComponentType<{ className?: string }>;
+  layer: number;
 }
 
 const SUBSTRATE_MODULES: SubstrateItem[] = [
-  { id: 'os', name: 'Operating System', icon: Layers },
-  { id: 'coa', name: 'COA', icon: Cpu },
-  { id: 'dbms', name: 'DBMS', icon: Database },
-  { id: 'toc', name: 'Theory of Computation', icon: Binary },
-  { id: 'c', name: 'C', icon: Code2 },
-  { id: 'ds', name: 'Data Structures', icon: ListTree },
-  { id: 'algo', name: 'Algorithms', icon: BrainCircuit },
-  { id: 'cn', name: 'Computer Networks', icon: Network },
-  { id: 'cd', name: 'Compiler Design', icon: Terminal },
+  { id: 'os', name: 'Operating System', icon: Layers, layer: 2 },
+  { id: 'coa', name: 'COA', icon: Cpu, layer: 0 },
+  { id: 'dbms', name: 'DBMS', icon: Database, layer: 3 },
+  { id: 'toc', name: 'Theory of Computation', icon: Binary, layer: 4 },
+  { id: 'c', name: 'C', icon: Code2, layer: 1 },
+  { id: 'ds', name: 'Data Structures', icon: ListTree, layer: 3 },
+  { id: 'algo', name: 'Algorithms', icon: BrainCircuit, layer: 3 },
+  { id: 'cn', name: 'Computer Networks', icon: Network, layer: 2 },
+  { id: 'cd', name: 'Compiler Design', icon: Terminal, layer: 4 },
 ];
 
 export default function SubstrateSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const cubeRef = useRef<PlyArtifactHandle>(null);
   const isWide = useMinWidth(960);
+  const activeLayer = hoveredId
+    ? (SUBSTRATE_MODULES.find((m) => m.id === hoveredId)?.layer ?? null)
+    : null;
 
   return (
     <section
@@ -47,7 +52,7 @@ export default function SubstrateSection() {
       <div
         className={
           isWide
-            ? 'grid grid-cols-[1.35fr_0.85fr] gap-12 lg:gap-16 items-center'
+            ? 'grid grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-center'
             : 'flex flex-col gap-8'
         }
       >
@@ -120,15 +125,10 @@ export default function SubstrateSection() {
         </div>
 
         {isWide && (
-          <div className="flex items-center justify-center">
-            <PlyArtifact
-              ref={cubeRef}
-              artifact="substrate"
-              size={[76, 76]}
-              scale={3}
-              autoSpin={0.22}
-              defaultYaw={0.55}
-              label="5-layer CS fundamentals voxel cube separating hardware, C, OS, DBMS, and compilers"
+          <div className="pointer-events-none flex items-center justify-center">
+            <SubstrateStoryCanvas
+              activeLayer={activeLayer}
+              className="w-full max-w-[440px] h-auto block"
             />
           </div>
         )}

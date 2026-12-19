@@ -24,12 +24,12 @@ const Project = [
         color: "text-foreground",
         bg: "bg-foreground/60",
         button: "border border-foreground",
-        stack: ["Next.js", "React 19", "TypeScript", "Bun", "SQLite", "Tailwind", "Zustand", "Cheerio", "MPV"],
+        stack: ["Next.js", "TypeScript", "Bun", "SQLite", "Tailwind", "Zustand", "Cheerio", "MPV"],
         description: [
             "Relay is a private media streaming hub that combines multiple TorBox debrid accounts into one streaming catalog.",
-            "It indexes files across connected accounts, parses scene release names, and queries TMDB to organize raw torrents into a clean media library.",
+            "It indexes TorBox files across connected accounts, parses scene release names, and queries TMDB to organize raw media files into a clean library.",
             "Bypasses browser codec limitations through a lightweight local companion daemon (relay-aemond), streaming directly to native players like MPV or VLC with hardware-accelerated 4K HDR playback and watch progress sync.",
-            "Includes a search aggregator querying 10+ torrent indexes with instant debrid cache detection and one-click cloud caching and playback."
+            "Includes a search aggregator across connected TorBox files with instant cache detection and one-click cloud playback."
         ],
         source: `${GITHUB_URL}/relay`
     },
@@ -64,6 +64,34 @@ const Project = [
             "Set it up once and use it right inside your terminal for debugging or quick questions."
         ],
         source: `${GITHUB_URL}/gloo`
+    },
+    {
+        id: 4,
+        title: ["D", "evNotes"],
+        color: "text-foreground",
+        bg: "bg-foreground/60",
+        button: "border border-foreground",
+        stack: ["Next.js", "TypeScript", "MDX", "Tailwind", "Motion"],
+        description: [
+            "DevNotes is a personal reference covering 15 modules and 180+ notes across Go, Rust, TypeScript, C++ DSA, React, Next.js, Node.js, system design, GenAI, and Linux internals.",
+            "Includes a 16-step C terminal text editor walkthrough (from raw termios mode to cursor navigation) with an interactive code viewer, diff toggles, and hover-or-pin concept annotations.",
+            "Built on Next.js and MDX with customizable reading width, typography, and optional ambient themes (rain, storm, sun, and winter) rendered on canvas."
+        ],
+        source: `${GITHUB_URL}/devnotes`
+    },
+    {
+        id: 5,
+        title: ["R", "acoon"],
+        color: "text-foreground",
+        bg: "bg-foreground/60",
+        button: "border border-foreground",
+        stack: ["Swift", "macOS", "C", "CGEventTap", "CoreAudio", "IOKit", "MultitouchSupport"],
+        description: [
+            "Racoon is a lightweight macOS 26+ menu bar utility that turns the four edges of a built-in MacBook Force Touch trackpad into tactile sliders for display and keyboard brightness, system volume, Night Shift warmth, smooth scroll, and zoom.",
+            "Reads raw touch coordinates through MultitouchSupport and drives haptic detents with MTActuator, while locking the cursor on a dedicated CGEventTap run loop with a watchdog timer and Escape panic unlock so sliding never jitters the pointer.",
+            "Includes corner click actions, entry-origin locks, typing cooldown and palm filtering, an edge-aligned HUD pill, and a live 1:1 trackpad visualizer in Settings."
+        ],
+        source: `${GITHUB_URL}/racoon`
     }
 ];
 

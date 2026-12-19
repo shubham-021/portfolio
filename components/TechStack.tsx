@@ -72,7 +72,6 @@ const TechBox = memo(function TechBox({
 
   return (
     <div className="relative flex justify-center items-center">
-      {/* Floating Tooltip */}
       <AnimatePresence>
         {isHovered && (
           <motion.div
@@ -106,12 +105,10 @@ const TechBox = memo(function TechBox({
           isHovered && 'border-foreground/80 ring-1 ring-foreground/30'
         )}
       >
-        {/* Subtle Index Watermark */}
         <span className="absolute top-1 left-1.5 text-[8px] font-mono text-muted-foreground/40 group-hover:text-muted-foreground/80 transition-colors">
           {indexLabel}
         </span>
 
-        {/* Corner Accents */}
         <span className="absolute top-1 right-1 size-1 border-t border-r border-border group-hover:border-foreground/70 transition-colors" />
         <span className="absolute bottom-1 left-1 size-1 border-b border-l border-border group-hover:border-foreground/70 transition-colors" />
 
@@ -150,7 +147,6 @@ export default function TechStack() {
   return (
     <section className="relative flex flex-col items-center font-mono border-b border-border">
       <div className="flex max-w-4xl relative flex-1 w-full flex-col pt-10 pb-10 gap-6 px-4">
-        {/* Header Spec Sheet */}
         <header className="flex flex-row justify-between items-end gap-8 px-0 w-full">
           <div>
             <div className="flex whitespace-nowrap items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground mb-2">
