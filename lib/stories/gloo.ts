@@ -463,10 +463,6 @@ export const glooStory: ProjectStoryDefinition = {
       backdrop: () => drawStudioWorld(ctx.stage, ctx.isDark),
       shadowMinY: 137,
       afterOutlines: () => {
-        if (t >= 2.5 && t <= 3.9) {
-          const p = projectWorldPoint(CAM, rx - 8, ry - 2, 2);
-          splatFxDiscZ(ctx.fx, ctx.stage, p.x, p.y, 4.2, 160, 1, p.depth + 4);
-        }
         if (t >= 4.2 && t <= 6.0) {
           const pulse = (t * 4.0) % 1;
           if (pulse < 0.5) {

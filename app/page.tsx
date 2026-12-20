@@ -2,7 +2,7 @@
 
 import React from 'react';
 import BackgroundV1 from '@/components/BackgroundV1';
-import NavigationDock from '@/components/NavigationDock';
+import SidebarRocketGame from '@/components/SidebarRocketGame';
 import { PixelThemeToggle } from '@/components/PixelThemeToggle';
 import { SpideyFollower } from '@/components/SpideyFollower';
 import HeroEditorial from '@/components/HeroEditorial';
@@ -17,7 +17,7 @@ export default function Home() {
     <div className="relative min-h-screen text-foreground overflow-x-hidden selection:bg-[#4668A8]/20 selection:text-foreground">
       <BackgroundV1 />
 
-      <NavigationDock />
+      <SidebarRocketGame />
 
       <PixelThemeToggle />
 

@@ -509,7 +509,6 @@ function carryLayer(
   let fArm = 1.1;
 
   if (kCarry <= 0) {
-    // Arc gently in front of the stack (+y) whenever walking across from the opposite side
     const crossesStack =
       (prevX < STACK_X && grabStandX > STACK_X) || (prevX > STACK_X && grabStandX < STACK_X);
     const arcY = crossesStack ? Math.sin(kWalkTo * Math.PI) * 24 : 0;
@@ -596,10 +595,10 @@ function carryLayer(
   };
 }
 
-function computeState(t: number, hoverLayer: number | null): SubState {
+function computeState(t: number): SubState {
   const pulseIdx = Math.floor(t * 2.4) % 5;
   const baseIdle: SubState = {
-    layers: makeStackedLayers(hoverLayer ?? pulseIdx, 0, 0),
+    layers: makeStackedLayers(pulseIdx, 0, 0),
     hipX: HOME_X,
     hipY: HOME_Y,
     hipZ: 24.5,
@@ -622,18 +621,6 @@ function computeState(t: number, hoverLayer: number | null): SubState {
     showSparks: 0,
     dustStrength: 0,
   };
-
-  if (hoverLayer !== null && hoverLayer >= 0 && hoverLayer <= 4) {
-    const layers = makeStackedLayers(hoverLayer, 6.5, 0);
-    return {
-      ...baseIdle,
-      layers,
-      headExpr: 'think',
-      uArmRollL: 0.45,
-      fArmRollL: -0.2,
-      showSparks: 1,
-    };
-  }
 
   if (t < 2.4) {
     return baseIdle;
@@ -781,7 +768,12 @@ export function renderSubstrateStory(t: number, ctx: SubstrateRenderContext) {
   const { stage, fx, light, isDark, activeLayer = null } = ctx;
   const assets = getAssets();
   const loopT = ((t % SUBSTRATE_STORY_DURATION) + SUBSTRATE_STORY_DURATION) % SUBSTRATE_STORY_DURATION;
-  const p = computeState(loopT, activeLayer);
+  const p = computeState(loopT);
+  if (activeLayer !== null && activeLayer >= 0 && activeLayer <= 4) {
+    for (let i = 0; i < 5; i++) {
+      p.layers[i].lit = i === activeLayer;
+    }
+  }
 
   const cam: DioramaCamera = {
     originX: 98 + p.shakeX,

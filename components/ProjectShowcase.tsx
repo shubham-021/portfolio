@@ -363,9 +363,9 @@ export default function ProjectShowcase() {
             <span>02 / Work</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
-            Selected{' '}
+            Things I&apos;ve{' '}
             <span className="font-serif italic font-normal text-zinc-500 dark:text-zinc-400">
-              projects
+              built
             </span>
             .
           </h2>
@@ -380,7 +380,7 @@ export default function ProjectShowcase() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-950/45 backdrop-blur-md overflow-hidden">
+      <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-[#fdf9ec]/55 dark:bg-zinc-950/45 backdrop-blur-md overflow-hidden">
         <div
           ref={tablistRef}
           role="tablist"
@@ -608,7 +608,7 @@ export default function ProjectShowcase() {
                 {activeProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="flex-auto inline-flex items-center justify-center rounded-md border border-zinc-200/85 dark:border-zinc-800/90 bg-white/65 dark:bg-zinc-900/65 text-zinc-700 dark:text-zinc-200 font-medium leading-none whitespace-nowrap px-1.5 @[660px]:px-2.5 @[800px]:px-3.5 @[960px]:px-4 py-1.5 @[660px]:py-2 @[960px]:py-2.5 text-[9.5px] @[660px]:text-[10.5px] @[800px]:text-[11px] @[960px]:text-[11.5px]"
+                    className="flex-auto inline-flex items-center justify-center rounded-md border border-zinc-200/85 dark:border-zinc-800/90 bg-[#fffcf2]/65 dark:bg-zinc-900/65 text-zinc-700 dark:text-zinc-200 font-medium leading-none whitespace-nowrap px-1.5 @[660px]:px-2.5 @[800px]:px-3.5 @[960px]:px-4 py-1.5 @[660px]:py-2 @[960px]:py-2.5 text-[9.5px] @[660px]:text-[10.5px] @[800px]:text-[11px] @[960px]:text-[11.5px]"
                   >
                     {tech}
                   </span>

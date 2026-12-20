@@ -43,7 +43,7 @@ export default function UpstreamSection() {
       </div>
 
       <div className="flex flex-col gap-12">
-        <div className="p-4 sm:p-6 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white/45 dark:bg-zinc-950/45 backdrop-blur-md flex flex-col gap-4">
+        <div className="p-4 sm:p-6 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-[#fdf9ec]/55 dark:bg-zinc-950/45 backdrop-blur-md flex flex-col gap-4">
           <div className="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800/60 pb-3">
             <div className="flex items-center gap-2.5">
               <GitCommit className="size-4 text-zinc-500 dark:text-zinc-400" />

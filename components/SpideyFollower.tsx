@@ -7,6 +7,7 @@ import 'ply2d/style.css';
 import { getPlyArtifactVolume, SPIDEY_HAND_VOXELS } from '@/lib/plyArtifacts';
 
 const emptySubscribe = () => () => {};
+const CURSOR_FOLLOW_ENABLED = false;
 
 const FOLLOW_DISTANCE = 32;
 const IDLE_DELAY_MS = 220;
@@ -221,6 +222,7 @@ export function SpideyFollower() {
     };
 
     activateRef.current = () => {
+      if (!CURSOR_FOLLOW_ENABLED) return;
       if (phase !== 'perched') return;
       if (!window.matchMedia('(min-width: 1120px)').matches) return;
       posX -= window.scrollX;
@@ -318,9 +320,11 @@ export function SpideyFollower() {
       }
     };
 
-    window.addEventListener('mousemove', onMove, { passive: true });
+    if (CURSOR_FOLLOW_ENABLED) {
+      window.addEventListener('mousemove', onMove, { passive: true });
+      window.addEventListener('keydown', onKeyDown);
+    }
     window.addEventListener('resize', onResize, { passive: true });
-    window.addEventListener('keydown', onKeyDown);
 
     let rafId = 0;
 
@@ -617,10 +621,12 @@ export function SpideyFollower() {
   }, [isDark]);
 
   const handleActivate = () => {
+    if (!CURSOR_FOLLOW_ENABLED) return;
     activateRef.current?.();
   };
 
   const handleRecall = () => {
+    if (!CURSOR_FOLLOW_ENABLED) return;
     recallRef.current?.();
   };
 
@@ -629,9 +635,9 @@ export function SpideyFollower() {
       <svg
         ref={webSvgRef}
         aria-hidden="true"
-        className={`${
+        className={`spidey-layer ${
           isFollowing ? 'fixed inset-0 h-full' : 'absolute top-0 left-0 h-[180px]'
-        } z-[2147483647] w-full pointer-events-none overflow-visible`}
+        } z-[2147483647] w-full pointer-events-none overflow-visible transition-opacity duration-200`}
       >
         <g ref={webGroupRef} style={{ opacity: 0 }}>
           <path
@@ -659,73 +665,75 @@ export function SpideyFollower() {
         </g>
       </svg>
 
-      <button
-        type="button"
-        onClick={isFollowing ? handleRecall : handleActivate}
-        aria-label={
-          isFollowing
-            ? 'Press Escape or click to send Spidey back'
-            : 'Click to make Spidey follow your cursor'
-        }
-        className="hidden min-[1120px]:flex absolute top-[54px] right-[140px] z-[2147483647] items-center gap-1.5 text-right select-none cursor-pointer transition-opacity duration-300 group"
-      >
-        <span className="font-hand text-[20px] leading-[1.05] text-zinc-600 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-zinc-50 -rotate-6 inline-block transition-colors whitespace-nowrap">
-          {isFollowing ? (
-            <>
-              press esc to send
-              <br />
-              spidey back
-            </>
-          ) : (
-            <>
-              click here to make
-              <br />
-              spidey follow you
-            </>
+      {CURSOR_FOLLOW_ENABLED && (
+        <button
+          type="button"
+          onClick={isFollowing ? handleRecall : handleActivate}
+          aria-label={
+            isFollowing
+              ? 'Press Escape or click to send Spidey back'
+              : 'Click to make Spidey follow your cursor'
+          }
+          className="spidey-layer hidden min-[1120px]:flex absolute top-[54px] right-[140px] z-[2147483647] items-center gap-1.5 text-right select-none cursor-pointer transition-opacity duration-300 group"
+        >
+          <span className="font-hand text-[20px] leading-[1.05] text-zinc-600 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-zinc-50 -rotate-6 inline-block transition-colors whitespace-nowrap">
+            {isFollowing ? (
+              <>
+                press esc to send
+                <br />
+                spidey back
+              </>
+            ) : (
+              <>
+                click here to make
+                <br />
+                spidey follow you
+              </>
+            )}
+          </span>
+          {!isFollowing && (
+            <svg
+              width="38"
+              height="24"
+              viewBox="0 0 38 24"
+              fill="none"
+              aria-hidden="true"
+              className="text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors shrink-0 mt-1"
+            >
+              <path
+                d="M2 8 C 12 4, 24 8, 34 16"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M28 17 L 35 17 L 33 10"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           )}
-        </span>
-        {!isFollowing && (
-          <svg
-            width="38"
-            height="24"
-            viewBox="0 0 38 24"
-            fill="none"
-            aria-hidden="true"
-            className="text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors shrink-0 mt-1"
-          >
-            <path
-              d="M2 8 C 12 4, 24 8, 34 16"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M28 17 L 35 17 L 33 10"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
-      </button>
+        </button>
+      )}
 
-      {!isFollowing && (
+      {CURSOR_FOLLOW_ENABLED && !isFollowing && (
         <button
           type="button"
           onClick={handleActivate}
           aria-label="Release Spidey to follow your cursor"
           title="Click to make Spidey follow you"
-          className="hidden min-[1120px]:block absolute top-[42px] right-[74px] w-[60px] h-[58px] z-[2147483647] cursor-pointer bg-transparent"
+          className="spidey-layer hidden min-[1120px]:block absolute top-[42px] right-[74px] w-[60px] h-[58px] z-[2147483647] cursor-pointer bg-transparent"
         />
       )}
 
       <div
         ref={wrapperRef}
         aria-hidden="true"
-        className={`${
+        className={`spidey-layer ${
           isFollowing ? 'fixed' : 'absolute'
-        } top-0 left-0 z-[2147483647] pointer-events-none opacity-0 will-change-transform`}
+        } top-0 left-0 z-[2147483647] pointer-events-none opacity-0 will-change-transform transition-opacity duration-200`}
       >
         <canvas ref={canvasRef} className="ply2d-canvas" />
       </div>

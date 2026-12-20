@@ -355,10 +355,6 @@ export const racoonStory: ProjectStoryDefinition = {
             splatFxDiscZ(ctx.fx, ctx.stage, p.x, p.y, 4.8 * (1 - pulse), 215, 3, p.depth + 10);
           }
         }
-        if (t < 1.8 || (t >= 3.7 && t <= 4.65)) {
-          const p = projectWorldPoint(CAM, rx - 6, ry, 2);
-          splatFxDiscZ(ctx.fx, ctx.stage, p.x, p.y, 3.6, 140, 1, p.depth + 4);
-        }
       },
     });
   },

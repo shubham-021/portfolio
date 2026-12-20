@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { Github, Twitter, Mail, Copy, Check, ArrowUp } from 'lucide-react';
+import { Github, Twitter, Mail, Copy, Check, ArrowUp, ArrowUpRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function FooterEditorial() {
@@ -108,6 +108,19 @@ export default function FooterEditorial() {
             <ArrowUp className="size-3.5" />
           </button>
         </div>
+      </div>
+
+      <div className="hidden min-[701px]:flex items-center justify-center gap-1.5 mt-6 pt-5 border-t border-zinc-200/40 dark:border-zinc-800/40 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+        <span>Found a bug or inconsistency? Report it on</span>
+        <a
+          href="https://github.com/shubham-021/portfolio/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-0.5 text-zinc-600 dark:text-zinc-300 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:text-[#4668A8] dark:hover:text-[#527ED1] hover:decoration-[#4668A8] dark:hover:decoration-[#527ED1] transition-colors"
+        >
+          <span>GitHub Issues</span>
+          <ArrowUpRight className="size-3" />
+        </a>
       </div>
     </footer>
   );

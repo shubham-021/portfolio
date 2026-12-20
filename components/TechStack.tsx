@@ -112,7 +112,6 @@ const TechBox = memo(function TechBox({
         <span className="absolute top-1 right-1 size-1 border-t border-r border-border group-hover:border-foreground/70 transition-colors" />
         <span className="absolute bottom-1 left-1 size-1 border-b border-l border-border group-hover:border-foreground/70 transition-colors" />
 
-        {/* Fallback letter — always rendered, hidden once image loads */}
         <span
           className={cn(
             'font-mono font-bold text-lg sm:text-xl text-foreground/85 group-hover:text-foreground transition-all duration-200 group-hover:scale-110',
@@ -122,7 +121,6 @@ const TechBox = memo(function TechBox({
           {initialLetter}
         </span>
 
-        {/* Image — invisible until onLoad, removed on final failure */}
         {!imgFailed && (
           // eslint-disable-next-line @next/next/no-img-element
           <img

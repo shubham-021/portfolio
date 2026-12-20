@@ -127,6 +127,10 @@ export default function BackgroundV1() {
       const reds = isDark ? DARK_REDS : LIGHT_REDS;
       const blues = isDark ? DARK_BLUES : LIGHT_BLUES;
       const maxAlpha = isDark ? 0.30 : 0.23;
+      const hasSidebar = width >= 1024;
+      const activeNodes = hasSidebar ? nodes.filter((n) => n.x >= 0.3) : nodes;
+      const leftClearPx = width >= 1280 ? 272 : 256;
+      const leftFadePx = 96;
 
       const cell = 6;
       const cols = Math.ceil(width / cell);
@@ -137,15 +141,27 @@ export default function BackgroundV1() {
         const ny = (gy * cell) / height;
 
         for (let gx = 0; gx < cols; gx++) {
-          const nx = (gx * cell) / width;
+          const px = gx * cell;
+          let leftAttenuation = 1;
+          if (hasSidebar) {
+            if (px < leftClearPx) continue;
+            if (px < leftClearPx + leftFadePx) {
+              const t = (px - leftClearPx) / leftFadePx;
+              leftAttenuation = t * t * (3 - 2 * t);
+            }
+          }
+
+          const nx = px / width;
 
           const distFromCenter = Math.abs(nx - 0.5) / 0.5;
-          const centerAttenuation = 0.42 + 0.58 * Math.pow(Math.min(1, distFromCenter * 1.2), 1.5);
+          const centerAttenuation =
+            (0.42 + 0.58 * Math.pow(Math.min(1, distFromCenter * 1.2), 1.5)) *
+            leftAttenuation;
 
           let peakScore = 0;
 
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
+          for (let i = 0; i < activeNodes.length; i++) {
+            const n = activeNodes[i];
             const dx = nx - n.x;
             const dy = ny - n.y;
             const cos = Math.cos(n.angle);
@@ -257,12 +273,17 @@ export default function BackgroundV1() {
       className="fixed inset-0 pointer-events-none -z-10 overflow-hidden select-none"
     >
       <div
+        className="absolute inset-0 lg:hidden"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 50% at 10% 25%, rgba(146, 49, 59, 0.045) 0%, transparent 70%)',
+        }}
+      />
+      <div
         className="absolute inset-0"
         style={{
-          background: [
-            'radial-gradient(ellipse 55% 50% at 10% 25%, rgba(146, 49, 59, 0.045) 0%, transparent 70%)',
+          background:
             'radial-gradient(ellipse 55% 50% at 90% 72%, rgba(46, 77, 139, 0.045) 0%, transparent 70%)',
-          ].join(', '),
         }}
       />
 

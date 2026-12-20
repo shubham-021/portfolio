@@ -591,7 +591,6 @@ function computePose(t: number): PoseState {
   if (t < 4.9) {
     const k = easeInOutCubic(seg(t, 3.4, 4.9));
     const legsK = easeOutBack(seg(t, 3.55, 4.78));
-    // Two-stage arm arc: drop down-back from keyboard, then fold up behind head
     const armK1 = easeInOutCubic(seg(t, 3.4, 4.05));
     const armK2 = easeInOutCubic(seg(t, 4.05, 4.85));
     const chairRoll = lerp(0, -0.34, k);
