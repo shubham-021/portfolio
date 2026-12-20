@@ -148,3 +148,125 @@ body[data-game-expanded="true"] .spidey-layer {
     transition: none;
   }
 }
+
+.pixel-pill {
+  --px-border: rgba(68, 52, 20, 0.28);
+  --px-shadow: rgba(68, 52, 20, 0.14);
+  box-shadow:
+    0 -2px 0 0 var(--px-border),
+    0 2px 0 0 var(--px-border),
+    -2px 0 0 0 var(--px-border),
+    2px 0 0 0 var(--px-border),
+    2px 4px 0 0 var(--px-shadow),
+    4px 2px 0 0 var(--px-shadow);
+  transition:
+    box-shadow 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.dark .pixel-pill {
+  --px-border: rgba(228, 228, 231, 0.2);
+  --px-shadow: rgba(0, 0, 0, 0.65);
+}
+
+.pixel-pill[data-accent="blue"]:hover {
+  --px-border: #4668a8;
+  --px-shadow: rgba(70, 104, 168, 0.3);
+  background-color: rgba(70, 104, 168, 0.1);
+  color: #1e2a40;
+}
+
+.pixel-pill[data-accent="red"]:hover {
+  --px-border: #9e3f48;
+  --px-shadow: rgba(158, 63, 72, 0.3);
+  background-color: rgba(158, 63, 72, 0.1);
+  color: #3a191c;
+}
+
+.dark .pixel-pill[data-accent="blue"]:hover {
+  --px-border: #527ed1;
+  --px-shadow: rgba(82, 126, 209, 0.38);
+  background-color: rgba(82, 126, 209, 0.16);
+  color: #fafafa;
+}
+
+.dark .pixel-pill[data-accent="red"]:hover {
+  --px-border: #c94d59;
+  --px-shadow: rgba(201, 77, 89, 0.38);
+  background-color: rgba(201, 77, 89, 0.16);
+  color: #fafafa;
+}
+
+@keyframes pixel-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pixel-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pixel-pill-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.pixel-marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+.pixel-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.pixel-marquee-left {
+  animation: pixel-marquee-left 28s linear infinite;
+}
+
+.pixel-marquee-right {
+  animation: pixel-marquee-right 32s linear infinite;
+}
+
+.pixel-marquee-mask:hover .pixel-marquee-track,
+.pixel-marquee-mask:active .pixel-marquee-track,
+.pixel-marquee-mask:hover .pixel-pill-float,
+.pixel-marquee-mask:active .pixel-pill-float {
+  animation-play-state: paused;
+}
+
+.pixel-pill-float {
+  animation: pixel-pill-bob 3.2s steps(4, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-marquee-mask {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .pixel-marquee-left,
+  .pixel-marquee-right,
+  .pixel-pill-float {
+    animation: none;
+  }
+}

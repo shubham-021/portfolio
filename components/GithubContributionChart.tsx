@@ -75,13 +75,13 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
     return (
         <div className="w-full flex overflow-x-auto pb-2">
             {isLoading && (
-                <div className="w-full py-12 flex items-center justify-center">
+                <div className="w-full py-8 flex items-center justify-center">
                     <div className="text-xs text-zinc-400 font-mono">Loading contributions...</div>
                 </div>
             )}
 
             {error && !isLoading && data.length === 0 && (
-                <div className="w-full py-12 flex items-center justify-center">
+                <div className="w-full py-8 flex items-center justify-center">
                     <div className="text-xs text-zinc-500 font-mono">{error}</div>
                 </div>
             )}
@@ -132,7 +132,7 @@ export default function GitHubContributionChart({ username = "shubham-021" }: { 
                         )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 pt-1 text-xs font-mono text-zinc-500 dark:text-zinc-400">
                         <div>
                             <span>{data.reduce((sum, day) => sum + day.count, 0)} contributions in the last year</span>
                         </div>

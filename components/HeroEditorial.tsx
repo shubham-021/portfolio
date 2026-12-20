@@ -13,20 +13,20 @@ export default function HeroEditorial() {
   return (
     <section
       id="overview"
-      className="relative min-h-0 min-[960px]:min-h-[72vh] flex flex-col justify-start min-[960px]:justify-center pt-16 pb-10 sm:pt-20 sm:pb-12 min-[960px]:py-12"
+      className="relative min-h-0 flex flex-col justify-start pt-[67px] min-[450px]:pt-16 pb-[22px] sm:pt-[72px] sm:pb-[26px] min-[960px]:pt-16 min-[960px]:pb-[26px]"
     >
       <div
         className={
           isWide
             ? 'grid grid-cols-[1.08fr_1fr] gap-4 lg:gap-6 items-center'
-            : 'flex flex-col gap-7'
+            : 'flex flex-col gap-4'
         }
       >
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-7"
+          className="flex flex-col gap-4 sm:gap-5"
         >
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
             <span className="inline-flex items-center gap-2">
@@ -65,7 +65,7 @@ export default function HeroEditorial() {
             Fullstack engineer building web interfaces, native daemons, and AI tools.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-1">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href="#work"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-medium hover:opacity-90 transition-opacity"
@@ -103,7 +103,7 @@ export default function HeroEditorial() {
             </div>
           </div>
 
-          <p className="mt-4 pl-4 border-l-2 border-[#4668A8]/60 dark:border-[#527ED1]/60 font-mono text-xs text-zinc-500 dark:text-zinc-400 max-w-md leading-relaxed">
+          <p className="pl-4 border-l-2 border-[#4668A8]/60 dark:border-[#527ED1]/60 font-mono text-xs text-zinc-500 dark:text-zinc-400 max-w-md leading-relaxed">
             I like knowing how things work underneath the abstraction.
           </p>
         </motion.div>

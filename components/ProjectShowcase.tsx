@@ -357,14 +357,10 @@ export default function ProjectShowcase() {
   return (
     <section
       id="work"
-      className="py-10 sm:py-14 lg:py-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
+      className="py-[22px] sm:py-[26px] lg:py-[30px]"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 lg:mb-12">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-            <span className="size-1.5 rounded-full bg-[#B8525C] dark:bg-[#C94D59]" />
-            <span>02 / Work</span>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-4 sm:mb-5">
+        <div className="flex flex-col gap-2">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
             Things I&apos;ve{' '}
             <span className="font-serif italic font-normal text-zinc-500 dark:text-zinc-400">
@@ -429,7 +425,7 @@ export default function ProjectShowcase() {
                 onClick={() => selectProject(p.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={cn(
-                  'group relative flex flex-col gap-2 shrink-0 w-[148px] min-[525px]:w-auto min-[525px]:shrink p-4 sm:px-5 sm:py-4 text-left transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4668A8] dark:focus-visible:ring-[#527ED1] border-zinc-200/70 dark:border-zinc-800/70',
+                  'group relative flex flex-col gap-1.5 shrink-0 w-[148px] min-[525px]:w-auto min-[525px]:shrink p-3 sm:px-4 sm:py-3 text-left transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4668A8] dark:focus-visible:ring-[#527ED1] border-zinc-200/70 dark:border-zinc-800/70',
                   idx < PROJECTS.length - 1 ? 'border-r' : 'border-r-0',
                   'border-b-0',
                   idx % 2 === 0 ? 'min-[525px]:border-r' : 'min-[525px]:border-r-0',
@@ -506,7 +502,7 @@ export default function ProjectShowcase() {
           aria-labelledby={`tab-${activeProject.id}`}
         >
           <div className="grid grid-cols-1 min-[960px]:grid-cols-[360px_1fr] lg:grid-cols-1 min-[1180px]:grid-cols-[390px_1fr] xl:grid-cols-[430px_1fr] min-[1400px]:grid-cols-[456px_1fr]">
-            <div className="order-2 min-[960px]:order-1 lg:order-2 min-[1180px]:order-1 relative aspect-square max-h-[440px] min-[960px]:aspect-auto min-[960px]:max-h-none min-[960px]:min-h-[420px] lg:aspect-square lg:max-h-[440px] lg:min-h-0 min-[1180px]:aspect-auto min-[1180px]:max-h-none min-[1180px]:min-h-[430px] w-full overflow-hidden bg-zinc-950/20">
+            <div className="order-2 min-[960px]:order-1 lg:order-2 min-[1180px]:order-1 relative aspect-square max-h-[340px] sm:max-h-[380px] min-[960px]:aspect-auto min-[960px]:max-h-none min-[960px]:min-h-[360px] lg:aspect-square lg:max-h-[360px] lg:min-h-0 min-[1180px]:aspect-auto min-[1180px]:max-h-none min-[1180px]:min-h-[380px] w-full overflow-hidden bg-zinc-950/20">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeProject.id}
@@ -535,7 +531,7 @@ export default function ProjectShowcase() {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="flex flex-col flex-1"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-4 p-6 sm:p-7 border-b border-zinc-200/70 dark:border-zinc-800/70">
+                  <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-2">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest mb-1.5">
                         <span
@@ -568,8 +564,6 @@ export default function ProjectShowcase() {
                       href={activeProject.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      data-sound="custom"
-                      onClick={() => playSound('project_click')}
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-zinc-300/80 dark:border-zinc-700 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-900 dark:hover:border-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors shrink-0"
                     >
                       <Github className="size-3.5" />
@@ -578,7 +572,7 @@ export default function ProjectShowcase() {
                     </a>
                   </div>
 
-                  <div className="px-6 sm:px-7 py-6 sm:py-7 flex-1 flex flex-col justify-center space-y-4">
+                  <div className="px-4 sm:px-6 pt-2 pb-4 sm:pb-5 flex-1 flex flex-col justify-center space-y-3">
                     <p className="font-sans text-[15px] sm:text-[15.5px] leading-[1.6] font-normal tracking-[-0.005em] text-zinc-900 dark:text-zinc-100 max-w-[58ch]">
                       {activeProject.description[0]}
                     </p>
@@ -601,7 +595,7 @@ export default function ProjectShowcase() {
             </div>
           </div>
 
-          <div className="hidden min-[600px]:block @container w-full border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-900/[0.015] dark:bg-white/[0.015]">
+          <div className="hidden min-[600px]:block @container w-full bg-zinc-900/[0.015] dark:bg-white/[0.015]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeProject.id}
@@ -624,7 +618,7 @@ export default function ProjectShowcase() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-900/[0.02] dark:bg-white/[0.02] font-mono text-[11px]">
+        <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-2.5 bg-zinc-900/[0.02] dark:bg-white/[0.02] font-mono text-[11px]">
           <button
             type="button"
             data-sound="custom"

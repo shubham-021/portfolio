@@ -47,21 +47,17 @@ export default function SubstrateSection() {
   return (
     <section
       id="substrate"
-      className="py-10 sm:py-14 lg:py-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
+      className="py-[22px] sm:py-[26px] lg:py-[30px]"
     >
       <div
         className={
           isWide
-            ? 'grid grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-center'
-            : 'flex flex-col gap-8'
+            ? 'grid grid-cols-[1.2fr_1fr] gap-6 lg:gap-10 items-center'
+            : 'flex flex-col gap-4'
         }
       >
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-              <span className="size-1.5 rounded-full bg-[#4668A8] dark:bg-[#527ED1]" />
-              <span>03 / Substrate</span>
-            </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-medium tracking-tight text-zinc-950 dark:text-zinc-50 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>
                 Core{' '}
@@ -90,7 +86,57 @@ export default function SubstrateSection() {
             Qualified GATE (Graduate Aptitude Test in Engineering) in Computer Science &amp; Information Technology in 2024 (IISc Bangalore) and 2025 (IIT Roorkee).
           </p>
 
-          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 gap-x-5 sm:gap-x-6 gap-y-0.5 border-t border-zinc-200/60 dark:border-zinc-800/60 pt-1">
+          <div className="min-[960px]:hidden -mx-2 sm:mx-0">
+            <div className="pixel-marquee-mask py-2">
+              <div
+                style={{ animationDuration: '34s' }}
+                className="pixel-marquee-track pixel-marquee-left gap-4 pr-4"
+              >
+                {[false, true].map((duplicate) =>
+                  SUBSTRATE_MODULES.map((mod, idx) => {
+                    const Icon = mod.icon;
+                    const accent = idx % 2 === 0 ? 'blue' : 'red';
+                    return (
+                      <div
+                        key={`${duplicate ? 'dup' : 'main'}-${mod.id}`}
+                        aria-hidden={duplicate || undefined}
+                        data-accent={accent}
+                        style={{ animationDelay: `${(idx % 5) * -0.65}s` }}
+                        onMouseEnter={() => {
+                          setHoveredId(mod.id);
+                          cubeRef.current?.explode(0.65);
+                        }}
+                        onMouseLeave={() => setHoveredId(null)}
+                        className="group pixel-pill pixel-pill-float shrink-0 inline-flex items-center gap-2.5 px-3.5 py-2 bg-[#fdf9ec]/90 dark:bg-zinc-950/90 text-zinc-800 dark:text-zinc-200 select-none cursor-default"
+                      >
+                        <span
+                          className={cn(
+                            'size-1.5 shrink-0 transition-transform duration-150 group-hover:scale-125',
+                            accent === 'blue'
+                              ? 'bg-[#4668A8] dark:bg-[#527ED1]'
+                              : 'bg-[#9E3F48] dark:bg-[#C94D59]'
+                          )}
+                        />
+                        <Icon
+                          className={cn(
+                            'size-3.5 shrink-0 transition-all duration-150 group-hover:scale-110',
+                            accent === 'blue'
+                              ? 'text-[#4668A8] dark:text-[#527ED1]'
+                              : 'text-[#9E3F48] dark:text-[#C94D59]'
+                          )}
+                        />
+                        <span className="font-mono text-xs font-medium tracking-wide whitespace-nowrap">
+                          {mod.name}
+                        </span>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="hidden min-[960px]:grid grid-cols-3 gap-x-5 sm:gap-x-6 gap-y-0.5">
             {SUBSTRATE_MODULES.map((mod) => {
               const Icon = mod.icon;
               const isActive = hoveredId === mod.id;
@@ -103,10 +149,10 @@ export default function SubstrateSection() {
                   }}
                   onMouseLeave={() => setHoveredId(null)}
                   className={cn(
-                    'py-3.5 border-b transition-colors cursor-default flex items-center gap-3',
+                    'py-2.5 border-b transition-colors cursor-default flex items-center gap-3',
                     isActive
                       ? 'border-[#4668A8] dark:border-[#527ED1] text-zinc-950 dark:text-zinc-50'
-                      : 'border-zinc-200/60 dark:border-zinc-800/60 text-zinc-700 dark:text-zinc-300'
+                      : 'border-transparent text-zinc-700 dark:text-zinc-300'
                   )}
                 >
                   <Icon

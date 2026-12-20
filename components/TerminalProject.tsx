@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import { Terminal, Code, Cpu, Globe, ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { playSound } from '@/lib/sound';
 
 export default function TerminalProject({ project, index }: { project: any; index: number }) {
   return (
@@ -64,8 +63,6 @@ export default function TerminalProject({ project, index }: { project: any; inde
                     href={project.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-sound="custom"
-                    onClick={() => playSound('project_click')}
                     className={cn(
                         "group/link flex items-center gap-3 px-5 py-2 border text-xs md:text-sm rounded-lg uppercase tracking-wider transition-all hover:text-text/60 font-mono",
                         project.button
