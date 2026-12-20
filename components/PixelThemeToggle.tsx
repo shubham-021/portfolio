@@ -3,6 +3,7 @@
 import { useMemo, useRef, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 import { useTheme } from 'next-themes';
+import { playSound } from '@/lib/sound';
 
 const emptySubscribe = () => () => {};
 
@@ -152,6 +153,8 @@ export function PixelThemeToggle() {
 
   const triggerPixelTransition = () => {
     if (busyRef.current) return;
+
+    playSound('click');
 
     const nextTheme = isDark ? 'light' : 'dark';
     const nextDark = nextTheme === 'dark';

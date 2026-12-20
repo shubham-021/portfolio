@@ -179,9 +179,15 @@ const GROUND_HEIGHT = 24;
 const ROCKET_GAME_BOTTOM_OFFSET = 20;
 const ROCKET_W = 11;
 const ROCKET_H = 17;
-const FIRE_INTERVAL = 0.165;
+const FIRE_INTERVAL = 0.215;
 const INVULN_DURATION = 1.4;
 const CUTSCENE_DURATION = 2.7;
+const STRIKE_WARNING_DURATION = 0.78;
+const STRIKE_W = 7;
+const STRIKE_H = 14;
+const STRIKE_SPEED = 210;
+const CAMP_BAND_PX = 10;
+const CAMP_TRIGGER_SEC = 2.2;
 
 const ROCKET_SPRITE = [
   '.....O.....',
@@ -281,6 +287,7 @@ type DebrisTier = 1 | 2 | 3;
 interface Debris {
   id: number;
   tier: DebrisTier;
+  isShard?: boolean;
   x: number;
   y: number;
   w: number;
@@ -292,6 +299,14 @@ interface Debris {
   flash: number;
   wobblePhase: number;
   points: number;
+}
+
+interface LaneStrike {
+  x: number;
+  y: number;
+  warnLeft: number;
+  active: boolean;
+  flash: number;
 }
 
 interface Particle {
@@ -373,6 +388,8 @@ export class RocketGameEngine {
   private logicalH = 190;
   private palette: Palette = DARK_PALETTE;
   private onHudChange: (snapshot: HudSnapshot) => void;
+  private onShoot?: () => void;
+  private onExplode?: (tier: DebrisTier) => void;
   private lastHudKey = '';
   private reducedMotion = false;
 
@@ -397,6 +414,9 @@ export class RocketGameEngine {
   private fireTimer = 0;
   private barrelToggle = false;
   private spawnTimer = 0.6;
+  private strikeTimer = 4.6;
+  private campAnchorX = 96;
+  private campTimer = 0;
   private nextDebrisId = 1;
 
   private groundScrollY = 0;
@@ -422,6 +442,7 @@ export class RocketGameEngine {
   private cutsceneMeteors: CutsceneMeteor[] = [];
   private bullets: Bullet[] = [];
   private debris: Debris[] = [];
+  private strikes: LaneStrike[] = [];
   private particles: Particle[] = [];
   private popups: Popup[] = [];
   private glitchBands: GlitchBand[] = [];
@@ -434,6 +455,8 @@ export class RocketGameEngine {
       initialBestScore: number;
       reducedMotion: boolean;
       onHudChange: (snapshot: HudSnapshot) => void;
+      onShoot?: () => void;
+      onExplode?: (tier: DebrisTier) => void;
     }
   ) {
     this.ctx = ctx;
@@ -441,6 +464,8 @@ export class RocketGameEngine {
     this.bestScore = options.initialBestScore;
     this.reducedMotion = options.reducedMotion;
     this.onHudChange = options.onHudChange;
+    this.onShoot = options.onShoot;
+    this.onExplode = options.onExplode;
 
     this.initStaticWorld();
     this.initGlitchEdge();
@@ -605,6 +630,10 @@ export class RocketGameEngine {
       const halfPad = ROCKET_W / 2 + 3;
       this.rocketX = clamp(this.logicalW / 2 + offsetFromCenter, halfPad, this.logicalW - halfPad);
       this.rocketY = this.logicalH - ROCKET_GAME_BOTTOM_OFFSET - ROCKET_H / 2;
+      for (let i = 0; i < this.strikes.length; i++) {
+        this.strikes[i].x = clamp(this.strikes[i].x + (this.logicalW / 2 - oldCenter), 8, this.logicalW - 8);
+      }
+      this.campAnchorX = clamp(this.campAnchorX + (this.logicalW / 2 - oldCenter), 8, this.logicalW - 8);
     } else if (this.phase === 'idle') {
       this.rocketX = this.getIdleCenterX();
       this.rocketY = this.logicalH - GROUND_HEIGHT - ROCKET_H / 2 - 2;
@@ -625,6 +654,7 @@ export class RocketGameEngine {
     this.resetRunCounters();
     this.bullets = [];
     this.debris = [];
+    this.strikes = [];
     this.particles = [];
     this.popups = [];
     this.craters = [];
@@ -635,8 +665,11 @@ export class RocketGameEngine {
     this.invulnTimer = 0;
     this.fireTimer = 0.08;
     this.spawnTimer = 0.55;
+    this.strikeTimer = 4.6;
+    this.campTimer = 0;
     this.rocketVx = 0;
     this.rocketX = this.logicalW / 2;
+    this.campAnchorX = this.rocketX;
 
     if (options.skipCutscene || this.reducedMotion) {
       this.phase = 'playing';
@@ -667,8 +700,12 @@ export class RocketGameEngine {
     this.rocketY = this.logicalH - ROCKET_GAME_BOTTOM_OFFSET - ROCKET_H / 2;
     this.craters = [];
     this.particles = [];
+    this.strikes = [];
     this.spawnTimer = 0.45;
     this.fireTimer = 0.08;
+    this.strikeTimer = 4.6;
+    this.campTimer = 0;
+    this.campAnchorX = this.rocketX;
     this.emitHud(true);
   }
 
@@ -678,6 +715,7 @@ export class RocketGameEngine {
     this.groundScrollY = 0;
     this.bullets = [];
     this.debris = [];
+    this.strikes = [];
     this.particles = [];
     this.popups = [];
     this.craters = [];
@@ -924,6 +962,9 @@ export class RocketGameEngine {
       this.groundScrollY = 9999;
       this.spawnTimer = 0.35;
       this.fireTimer = 0.08;
+      this.strikeTimer = 4.6;
+      this.campTimer = 0;
+      this.campAnchorX = cx;
       this.emitHud(true);
     }
   }
@@ -977,6 +1018,7 @@ export class RocketGameEngine {
         y: Math.round(this.rocketY - ROCKET_H / 2),
         vy: -225,
       });
+      this.onShoot?.();
     }
 
     this.spawnTimer -= dt;
@@ -984,6 +1026,24 @@ export class RocketGameEngine {
       this.spawnDebrisWave(diff);
       const baseInterval = Math.max(0.46, 1.08 - diff * 0.46);
       this.spawnTimer = baseInterval * (0.85 + Math.random() * 0.3);
+    }
+
+    if (Math.abs(this.rocketX - this.campAnchorX) <= CAMP_BAND_PX) {
+      this.campTimer += dt;
+    } else {
+      this.campAnchorX = this.rocketX;
+      this.campTimer = 0;
+    }
+
+    const camping = this.campTimer >= CAMP_TRIGGER_SEC;
+    this.strikeTimer -= dt * (camping ? 3.2 : 1);
+    if (this.strikeTimer <= 0 && this.playTime >= 4.2) {
+      this.spawnLaneStrike(camping);
+      const interval = Math.max(2.9, 6.2 - diff * 2.5);
+      this.strikeTimer = interval * (0.88 + Math.random() * 0.24);
+      if (camping) {
+        this.campTimer = CAMP_TRIGGER_SEC * 0.5;
+      }
     }
 
     for (let i = this.bullets.length - 1; i >= 0; i--) {
@@ -995,6 +1055,48 @@ export class RocketGameEngine {
     }
 
     let hudDirty = false;
+    for (let i = this.strikes.length - 1; i >= 0; i--) {
+      const s = this.strikes[i];
+      if (s.flash > 0) s.flash = Math.max(0, s.flash - dt);
+
+      if (!s.active) {
+        s.warnLeft -= dt;
+        if (s.warnLeft <= 0) {
+          s.active = true;
+          s.y = -STRIKE_H;
+        }
+        continue;
+      }
+
+      s.y += (STRIKE_SPEED + diff * 48) * dt;
+      if (Math.random() < 0.65) {
+        this.particles.push({
+          x: s.x + (Math.random() - 0.5) * 4,
+          y: s.y - STRIKE_H * 0.5,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -18 - Math.random() * 20,
+          size: 1,
+          life: 0,
+          maxLife: 0.16,
+          color: Math.random() > 0.45 ? this.palette.crimsonBright : this.palette.flameCore,
+          gravity: 0,
+        });
+      }
+
+      if (s.y - STRIKE_H / 2 > this.logicalH + 10) {
+        this.strikes.splice(i, 1);
+        continue;
+      }
+
+      if (this.invulnTimer <= 0 && this.hitsRocketStrike(s)) {
+        this.spawnExplosion(s.x, s.y, 2, true);
+        this.onExplode?.(2);
+        this.strikes.splice(i, 1);
+        this.applyRocketDamage();
+        hudDirty = true;
+      }
+    }
+
     for (let i = this.debris.length - 1; i >= 0; i--) {
       const d = this.debris[i];
       d.y += d.vy * dt;
@@ -1014,7 +1116,8 @@ export class RocketGameEngine {
 
       if (d.y - d.h / 2 > this.logicalH + 4) {
         this.debris.splice(i, 1);
-        if (this.combo > 0) {
+        // Split shards from destroyed slabs don't break combo when they drift out.
+        if (!d.isShard && this.combo > 0) {
           this.combo = 0;
           hudDirty = true;
         }
@@ -1024,6 +1127,7 @@ export class RocketGameEngine {
       // Rocket collision (slightly forgiving inner hitbox)
       if (this.invulnTimer <= 0 && this.hitsRocket(d)) {
         this.spawnExplosion(d.x, d.y, d.tier, true);
+        this.onExplode?.(d.tier);
         this.debris.splice(i, 1);
         this.applyRocketDamage();
         hudDirty = true;
@@ -1034,25 +1138,39 @@ export class RocketGameEngine {
       const b = this.bullets[bi];
       let hit = false;
 
-      for (let di = this.debris.length - 1; di >= 0; di--) {
-        const d = this.debris[di];
-        const bw = 2;
-        const bh = 6;
-        if (
-          Math.abs(b.x - d.x) <= d.w / 2 + bw / 2 &&
-          Math.abs(b.y - d.y) <= d.h / 2 + bh / 2
-        ) {
+      // Lane strikes are unbreakable; bolts ricochet harmlessly to force a dodge.
+      for (let si = 0; si < this.strikes.length; si++) {
+        const s = this.strikes[si];
+        if (!s.active) continue;
+        if (Math.abs(b.x - s.x) <= STRIKE_W / 2 + 1 && Math.abs(b.y - s.y) <= STRIKE_H / 2 + 3) {
           hit = true;
-          d.hp -= 1;
-          d.flash = 0.085;
+          s.flash = 0.06;
           this.spawnHitSparks(b.x, b.y);
-
-          if (d.hp <= 0) {
-            this.debris.splice(di, 1);
-            this.handleDebrisDestroyed(d);
-            hudDirty = true;
-          }
           break;
+        }
+      }
+
+      if (!hit) {
+        for (let di = this.debris.length - 1; di >= 0; di--) {
+          const d = this.debris[di];
+          const bw = 2;
+          const bh = 6;
+          if (
+            Math.abs(b.x - d.x) <= d.w / 2 + bw / 2 &&
+            Math.abs(b.y - d.y) <= d.h / 2 + bh / 2
+          ) {
+            hit = true;
+            d.hp -= 1;
+            d.flash = 0.085;
+            this.spawnHitSparks(b.x, b.y);
+
+            if (d.hp <= 0) {
+              this.debris.splice(di, 1);
+              this.handleDebrisDestroyed(d);
+              hudDirty = true;
+            }
+            break;
+          }
         }
       }
 
@@ -1115,10 +1233,10 @@ export class RocketGameEngine {
       x = candidate;
     }
 
-    const baseSpeed = tier === 1 ? 46 : tier === 2 ? 33 : 24;
-    const vy = baseSpeed + diff * (tier === 1 ? 30 : tier === 2 ? 22 : 15) + Math.random() * 8;
-    const driftChance = diff > 0.35 && tier !== 3 ? 0.28 : 0;
-    const vx = Math.random() < driftChance ? (Math.random() < 0.5 ? -1 : 1) * (8 + diff * 10) : 0;
+    const baseSpeed = tier === 1 ? 52 : tier === 2 ? 37 : 27;
+    const vy = baseSpeed + diff * (tier === 1 ? 34 : tier === 2 ? 25 : 18) + Math.random() * 8;
+    const driftChance = diff > 0.14 && tier !== 3 ? 0.34 : 0;
+    const vx = Math.random() < driftChance ? (Math.random() < 0.5 ? -1 : 1) * (12 + diff * 14) : 0;
 
     this.debris.push({
       id: this.nextDebrisId++,
@@ -1137,6 +1255,53 @@ export class RocketGameEngine {
     });
   }
 
+  private spawnLaneStrike(exactAim: boolean) {
+    const jitter = exactAim ? 0 : (Math.random() - 0.5) * 26;
+    const targetX = clamp(Math.round(this.rocketX + jitter), 10, this.logicalW - 10);
+    if (this.strikes.some((s) => Math.abs(s.x - targetX) < 18)) return;
+
+    this.strikes.push({
+      x: targetX,
+      y: -STRIKE_H,
+      warnLeft: exactAim ? STRIKE_WARNING_DURATION * 0.92 : STRIKE_WARNING_DURATION,
+      active: false,
+      flash: 0,
+    });
+  }
+
+  private spawnSplitShards(x: number, y: number) {
+    const diff = this.getDifficulty();
+    const vxMag = 26 + diff * 14;
+    const vy = 48 + diff * 18;
+    for (const dir of [-1, 1] as const) {
+      this.debris.push({
+        id: this.nextDebrisId++,
+        tier: 1,
+        isShard: true,
+        x: x + dir * 4,
+        y: y + 2,
+        w: 5,
+        h: 5,
+        vy,
+        vx: dir * vxMag,
+        hp: 1,
+        maxHp: 1,
+        flash: 0.08,
+        wobblePhase: Math.random() * Math.PI * 2,
+        points: 5,
+      });
+    }
+  }
+
+  private hitsRocketStrike(s: LaneStrike): boolean {
+    const rHalfW = 3.5;
+    const rHalfH = 6.2;
+    return (
+      Math.abs(this.rocketX - s.x) < STRIKE_W * 0.42 + rHalfW &&
+      Math.abs(this.rocketY + 1 - s.y) < STRIKE_H * 0.44 + rHalfH
+    );
+  }
+
   private hitsRocket(d: Debris): boolean {
     const rx = this.rocketX;
     const ry = this.rocketY + 1;
@@ -1149,9 +1314,11 @@ export class RocketGameEngine {
   }
 
   private handleDebrisDestroyed(d: Debris) {
-    this.combo += 1;
-    this.cleared += 1;
-    if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+    if (!d.isShard) {
+      this.combo += 1;
+      this.cleared += 1;
+      if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+    }
 
     const mult = getComboMultiplier(this.combo);
     const gained = d.points * mult;
@@ -1177,7 +1344,12 @@ export class RocketGameEngine {
       }
     }
 
+    if (d.tier === 3) {
+      this.spawnSplitShards(d.x, d.y);
+    }
+
     this.spawnExplosion(d.x, d.y, d.tier, false);
+    this.onExplode?.(d.tier);
     this.shakeTimer = Math.max(this.shakeTimer, d.tier === 3 ? 0.16 : d.tier === 2 ? 0.08 : 0.04);
     this.shakeIntensity = Math.max(this.shakeIntensity, d.tier === 3 ? 1.8 : 0.9);
 
@@ -1207,9 +1379,16 @@ export class RocketGameEngine {
         this.debris.splice(i, 1);
       }
     }
+    for (let i = this.strikes.length - 1; i >= 0; i--) {
+      const s = this.strikes[i];
+      if (s.active && Math.hypot(s.x - this.rocketX, s.y - this.rocketY) < 28) {
+        this.strikes.splice(i, 1);
+      }
+    }
 
     if (this.hull <= 0) {
       this.spawnExplosion(this.rocketX, this.rocketY, 3, true);
+      this.onExplode?.(3);
       this.phase = 'gameover';
       this.moveLeft = false;
       this.moveRight = false;
@@ -1348,6 +1527,7 @@ export class RocketGameEngine {
     if (this.phase === 'playing' || this.phase === 'gameover') {
       this.drawBullets();
       this.drawDebris();
+      this.drawStrikes();
     }
 
     if (this.phase !== 'gameover') {
@@ -1740,12 +1920,85 @@ export class RocketGameEngine {
       const dx = Math.round(d.x - d.w / 2);
       const dy = Math.round(d.y - d.h / 2);
 
-      if (d.tier === 1) {
+      if (d.isShard) {
+        this.drawShard(dx, dy, d);
+      } else if (d.tier === 1) {
         this.drawBug(dx, dy, d);
       } else if (d.tier === 2) {
         this.drawPacket(dx, dy, d);
       } else {
         this.drawSlab(dx, dy, d);
+      }
+    }
+  }
+
+  private drawShard(x: number, y: number, d: Debris) {
+    const ctx = this.ctx;
+    const p = this.palette;
+    const outer = d.flash > 0 ? p.flash : p.crimson;
+    ctx.fillStyle = outer;
+    ctx.fillRect(x + 2, y, 1, 5);
+    ctx.fillRect(x, y + 2, 5, 1);
+    ctx.fillRect(x + 1, y + 1, 3, 3);
+    if (d.flash <= 0) {
+      ctx.fillStyle = p.flameCore;
+      ctx.fillRect(x + 2, y + 2, 1, 1);
+    }
+  }
+
+  private drawStrikes() {
+    const ctx = this.ctx;
+    const p = this.palette;
+
+    for (let i = 0; i < this.strikes.length; i++) {
+      const s = this.strikes[i];
+      const sx = Math.round(s.x);
+
+      if (!s.active) {
+        const blinkFreq = s.warnLeft < 0.28 ? 28 : 14;
+        const on = Math.floor(this.time * blinkFreq) % 2 === 0;
+        if (!on) continue;
+
+        ctx.fillStyle = p.crimson;
+        ctx.globalAlpha = 0.35;
+        for (let y = 24; y < this.logicalH; y += 6) {
+          ctx.fillRect(sx, y, 1, 2);
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = p.crimsonBright;
+        ctx.fillRect(sx - 2, 20, 5, 1);
+        ctx.fillRect(sx - 1, 21, 3, 1);
+        ctx.fillRect(sx, 22, 1, 1);
+        ctx.fillStyle = p.flameCore;
+        ctx.fillRect(sx, 14, 1, 3);
+        ctx.fillRect(sx, 18, 1, 1);
+        continue;
+      }
+
+      const ox = sx - 3;
+      const oy = Math.round(s.y - STRIKE_H / 2);
+      const armor = s.flash > 0 ? p.flash : p.slabShade;
+      const edge = s.flash > 0 ? p.flash : p.slabPin;
+
+      ctx.fillStyle = p.crimsonDark;
+      ctx.fillRect(ox + 2, oy - 6, 3, 6);
+      ctx.fillStyle = p.crimson;
+      ctx.fillRect(ox + 1, oy - 2, 5, 4);
+
+      ctx.fillStyle = armor;
+      ctx.fillRect(ox + 1, oy + 1, 5, 9);
+      ctx.fillRect(ox, oy + 3, 7, 5);
+      ctx.fillStyle = edge;
+      ctx.fillRect(ox + 1, oy + 10, 5, 2);
+      ctx.fillRect(ox + 2, oy + 12, 3, 1);
+      ctx.fillRect(ox + 3, oy + 13, 1, 1);
+
+      if (s.flash <= 0) {
+        ctx.fillStyle = p.crimsonBright;
+        ctx.fillRect(ox + 3, oy + 2, 1, 9);
+        ctx.fillStyle = p.flameCore;
+        ctx.fillRect(ox + 3, oy + 10, 1, 2);
       }
     }
   }

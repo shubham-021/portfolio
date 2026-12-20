@@ -3,6 +3,7 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
+import { playSound } from '@/lib/sound'
 
 export function ThemeToggle() {
     const [mounted, setMounted] = useState(false)
@@ -23,7 +24,10 @@ export function ThemeToggle() {
 
     return (
         <button
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            onClick={() => {
+                playSound('click')
+                setTheme(isDark ? 'light' : 'dark')
+            }}
             className="group relative size-10 rounded-xl border border-border hover:bg-cards transition-colors bg-background cursor-pointer"
             aria-label="Toggle theme"
         >

@@ -8,6 +8,7 @@ import {
   RocketGameEngine,
   type HudSnapshot,
 } from './sidebar-game/engine';
+import { playSound } from '@/lib/sound';
 
 const BEST_SCORE_STORAGE_KEY = 'portfolio-rocket-best-v1';
 const emptySubscribe = () => () => {};
@@ -141,6 +142,8 @@ export default function SidebarRocketGame() {
           writeStoredBest(snapshot.bestScore);
         }
       },
+      onShoot: () => playSound('shoot'),
+      onExplode: (tier) => playSound('explode', tier === 3 ? 1.25 : tier === 2 ? 1 : 0.78),
     });
     engineRef.current = engine;
 
@@ -210,6 +213,8 @@ export default function SidebarRocketGame() {
     const engine = engineRef.current;
     if (!engine) return;
 
+    playSound('play');
+
     const shouldSkipCutscene = hasPlayedCutsceneRef.current;
     hasPlayedCutsceneRef.current = true;
     keysRef.current = { left: false, right: false };
@@ -225,6 +230,8 @@ export default function SidebarRocketGame() {
   const handlePlayAgain = useCallback(() => {
     const engine = engineRef.current;
     if (!engine) return;
+
+    playSound('play');
 
     hasPlayedCutsceneRef.current = true;
     keysRef.current = { left: false, right: false };
