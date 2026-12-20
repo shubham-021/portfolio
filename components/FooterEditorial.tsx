@@ -24,7 +24,7 @@ export default function FooterEditorial() {
       id="contact"
       className="pt-10 pb-6 sm:pt-14 sm:pb-7 lg:pt-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8 lg:gap-16 items-end pb-7 sm:pb-9">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8 lg:gap-16 items-end pb-0 min-[1090px]:pb-9">
         <div className="flex flex-col gap-3 max-w-xl">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
             <span className="size-1.5 rounded-full bg-[#4668A8] dark:bg-[#527ED1]" />
@@ -71,12 +71,12 @@ export default function FooterEditorial() {
         </div>
       </div>
 
-      <div className="pt-4 border-t border-zinc-200/50 dark:border-zinc-800/50 flex items-center justify-center min-[701px]:justify-between gap-4 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-        <span className="text-center min-[701px]:text-left">
+      <div className="hidden min-[1090px]:flex pt-4 border-t border-zinc-200/50 dark:border-zinc-800/50 items-center justify-between gap-4 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+        <span>
           Set in Instrument Serif &amp; Geist · 2.5D sprites by ply2d
         </span>
 
-        <div className="hidden min-[701px]:flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <span>Found a bug or inconsistency? Report it on</span>
           <a
             href="https://github.com/shubham-021/portfolio/issues"
