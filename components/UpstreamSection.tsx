@@ -26,7 +26,7 @@ export default function UpstreamSection() {
   return (
     <section
       id="upstream"
-      className="py-16 sm:py-24 lg:py-28 border-t border-zinc-200/50 dark:border-zinc-800/60"
+      className="py-10 sm:py-14 lg:py-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
     >
       <div className="flex flex-col gap-3 mb-10">
         <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">

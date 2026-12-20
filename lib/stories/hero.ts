@@ -28,8 +28,8 @@ import {
   type DioramaCamera,
 } from './core';
 
-export const HERO_STORY_W = 198;
-export const HERO_STORY_H = 142;
+export const HERO_STORY_W = 178;
+export const HERO_STORY_H = 118;
 export const HERO_STORY_DURATION = 18.5;
 
 export interface HeroRenderContext {
@@ -873,8 +873,8 @@ export function renderHeroStory(t: number, ctx: HeroRenderContext) {
   const p = computePose(loopT);
 
   const cam: DioramaCamera = {
-    originX: 94 + p.shakeX,
-    originY: 102 + p.shakeY,
+    originX: 87 + p.shakeX,
+    originY: 87 + p.shakeY,
     squash: 0.56,
     sceneYaw: -0.22,
   };

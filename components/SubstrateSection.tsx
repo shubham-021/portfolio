@@ -47,7 +47,7 @@ export default function SubstrateSection() {
   return (
     <section
       id="substrate"
-      className="py-16 sm:py-24 lg:py-28 border-t border-zinc-200/50 dark:border-zinc-800/60"
+      className="py-10 sm:py-14 lg:py-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
     >
       <div
         className={
@@ -80,7 +80,7 @@ export default function SubstrateSection() {
                   defaultYaw={0.55}
                   label="5-layer CS fundamentals voxel cube separating hardware, C, OS, DBMS, and compilers"
                   className="inline-flex shrink-0 -my-2"
-                  canvasClassName="h-[48px] sm:h-[60px] w-auto"
+                  canvasClassName="h-[56px] sm:h-[68px] w-auto"
                 />
               )}
             </h2>

@@ -13,7 +13,7 @@ export default function HeroEditorial() {
   return (
     <section
       id="overview"
-      className="relative min-h-0 min-[960px]:min-h-[88vh] flex flex-col justify-start min-[960px]:justify-center pt-20 pb-12 sm:pt-24 sm:pb-16 min-[960px]:py-24"
+      className="relative min-h-0 min-[960px]:min-h-[72vh] flex flex-col justify-start min-[960px]:justify-center pt-16 pb-10 sm:pt-20 sm:pb-12 min-[960px]:py-12"
     >
       <div
         className={
@@ -54,7 +54,7 @@ export default function HeroEditorial() {
                     defaultYaw={0.62}
                     label="Interactive 2.5D workstation with hidden PCB circuit layer inside"
                     className="inline-flex align-middle ml-2 -mt-1.5"
-                    canvasClassName="h-[52px] sm:h-[68px] w-auto"
+                    canvasClassName="h-[60px] sm:h-[76px] w-auto"
                   />
                 )}
               </span>
@@ -113,9 +113,9 @@ export default function HeroEditorial() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none flex items-center justify-start lg:pt-4 -ml-10 lg:-ml-14 xl:-ml-16"
+            className="pointer-events-none flex items-center justify-start -ml-6 lg:-ml-8 xl:-ml-10"
           >
-            <HeroStoryCanvas className="w-full max-w-[468px] h-auto block" />
+            <HeroStoryCanvas className="w-full max-w-[500px] h-auto block" />
           </motion.div>
         )}
       </div>

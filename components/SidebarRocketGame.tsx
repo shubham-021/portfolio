@@ -367,6 +367,7 @@ export default function SidebarRocketGame() {
           <div className="relative z-10 h-full pl-4 pr-12">
             <button
               type="button"
+              data-sound="custom"
               onClick={handlePlay}
               aria-label={
                 hud.bestScore > 0
@@ -416,6 +417,7 @@ export default function SidebarRocketGame() {
 
             <button
               type="button"
+              data-sound="custom"
               onClick={handlePlay}
               aria-label="Click rocket to launch"
               className="pointer-events-auto absolute bottom-[102px] left-1/2 -translate-x-[calc(50%+16px)] w-14 h-[76px] cursor-pointer bg-transparent focus-visible:outline-none"
@@ -578,6 +580,7 @@ export default function SidebarRocketGame() {
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
+                      data-sound="custom"
                       onClick={handlePlayAgain}
                       className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#f6f0dc] text-[#161f31] dark:bg-[#e4e4e7] dark:text-[#09090b] text-[11px] font-medium uppercase tracking-[0.2em] hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#527ED1]"
                     >

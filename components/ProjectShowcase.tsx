@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ProjectStoryId } from '@/lib/stories';
+import { playSound } from '@/lib/sound';
 import { ProjectStoryCanvas } from './ProjectStoryCanvas';
 
 const emptySubscribe = () => () => {};
@@ -334,6 +335,8 @@ export default function ProjectShowcase() {
   }, [updateSnake]);
 
   const selectProject = (id: ProjectId) => {
+    if (id === selectedProjectId) return;
+    playSound('project_click');
     setSelectedProjectId(id);
   };
 
@@ -354,7 +357,7 @@ export default function ProjectShowcase() {
   return (
     <section
       id="work"
-      className="py-16 sm:py-24 lg:py-28 border-t border-zinc-200/50 dark:border-zinc-800/60"
+      className="py-10 sm:py-14 lg:py-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 lg:mb-12">
         <div className="flex flex-col gap-3">
@@ -419,6 +422,7 @@ export default function ProjectShowcase() {
                 }}
                 role="tab"
                 type="button"
+                data-sound="custom"
                 aria-selected={isSelected}
                 aria-controls={`panel-${p.id}`}
                 id={`tab-${p.id}`}
@@ -564,6 +568,8 @@ export default function ProjectShowcase() {
                       href={activeProject.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-sound="custom"
+                      onClick={() => playSound('project_click')}
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-zinc-300/80 dark:border-zinc-700 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-900 dark:hover:border-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors shrink-0"
                     >
                       <Github className="size-3.5" />
@@ -621,6 +627,7 @@ export default function ProjectShowcase() {
         <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-900/[0.02] dark:bg-white/[0.02] font-mono text-[11px]">
           <button
             type="button"
+            data-sound="custom"
             onClick={() => selectProject(prevProject.id)}
             className="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors cursor-pointer"
           >
@@ -636,6 +643,7 @@ export default function ProjectShowcase() {
                 <motion.button
                   key={p.id}
                   type="button"
+                  data-sound="custom"
                   tabIndex={-1}
                   onClick={() => selectProject(p.id)}
                   animate={{
@@ -655,6 +663,7 @@ export default function ProjectShowcase() {
 
           <button
             type="button"
+            data-sound="custom"
             onClick={() => selectProject(nextProject.id)}
             className="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors cursor-pointer"
           >

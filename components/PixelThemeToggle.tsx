@@ -238,6 +238,7 @@ export function PixelThemeToggle() {
     <button
       ref={btnRef}
       type="button"
+      data-sound="custom"
       onClick={triggerPixelTransition}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

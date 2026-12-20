@@ -28,8 +28,8 @@ import {
   type DioramaCamera,
 } from './core';
 
-export const SUBSTRATE_STORY_W = 200;
-export const SUBSTRATE_STORY_H = 148;
+export const SUBSTRATE_STORY_W = 156;
+export const SUBSTRATE_STORY_H = 114;
 export const SUBSTRATE_STORY_DURATION = 17.5;
 
 export interface SubstrateRenderContext {
@@ -776,8 +776,8 @@ export function renderSubstrateStory(t: number, ctx: SubstrateRenderContext) {
   }
 
   const cam: DioramaCamera = {
-    originX: 98 + p.shakeX,
-    originY: 108 + p.shakeY,
+    originX: 57 + p.shakeX,
+    originY: 83 + p.shakeY,
     squash: 0.56,
     sceneYaw: -0.34,
   };

@@ -24,6 +24,7 @@ export function ThemeToggle() {
 
     return (
         <button
+            data-sound="custom"
             onClick={() => {
                 playSound('click')
                 setTheme(isDark ? 'light' : 'dark')

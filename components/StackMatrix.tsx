@@ -69,7 +69,7 @@ export default function StackMatrix() {
   return (
     <section
       id="stack"
-      className="py-16 sm:py-24 lg:py-28 border-t border-zinc-200/50 dark:border-zinc-800/60"
+      className="py-10 sm:py-14 lg:py-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
     >
       <div className="grid grid-cols-1 lg:grid-cols-[0.75fr_1.45fr] gap-10 lg:gap-16 items-start">
         <div className="lg:sticky lg:top-24 flex flex-col gap-3">

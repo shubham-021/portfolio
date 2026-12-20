@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import {
   isSoundMuted,
+  playSound,
   preloadSounds,
   subscribeSoundMuted,
   toggleSoundMuted,
@@ -17,6 +18,26 @@ export function SoundToggle() {
 
   useEffect(() => {
     preloadSounds();
+
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const interactive = target.closest('button, a, [role="button"], [role="tab"]');
+      if (!interactive) return;
+      if (
+        interactive.matches(':disabled') ||
+        interactive.getAttribute('aria-disabled') === 'true'
+      ) {
+        return;
+      }
+      if (interactive.closest('[data-sound]')) return;
+      playSound('general_click');
+    };
+
+    document.addEventListener('click', handleGlobalClick, true);
+    return () => {
+      document.removeEventListener('click', handleGlobalClick, true);
+    };
   }, []);
 
   if (!isMounted) return null;
@@ -24,6 +45,7 @@ export function SoundToggle() {
   return (
     <button
       type="button"
+      data-sound="custom"
       onClick={toggleSoundMuted}
       aria-label={muted ? 'Unmute site sounds' : 'Mute site sounds'}
       aria-pressed={muted}

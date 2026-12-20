@@ -1,10 +1,18 @@
-export type SoundName = 'click' | 'play' | 'shoot' | 'explode';
+export type SoundName =
+  | 'click'
+  | 'play'
+  | 'shoot'
+  | 'explode'
+  | 'project_click'
+  | 'general_click';
 
 const SOUND_URLS: Record<SoundName, string> = {
   click: '/click.wav',
   play: '/play.wav',
   shoot: '/shoot.wav',
   explode: '/explode.wav',
+  project_click: '/project_click.wav',
+  general_click: '/general_click.wav',
 };
 
 const SOUND_VOLUMES: Record<SoundName, number> = {
@@ -12,6 +20,8 @@ const SOUND_VOLUMES: Record<SoundName, number> = {
   play: 0.55,
   shoot: 0.18,
   explode: 0.38,
+  project_click: 0.45,
+  general_click: 0.42,
 };
 
 const MUTE_STORAGE_KEY = 'portfolio-sound-muted-v1';
@@ -152,6 +162,8 @@ export function preloadSounds(): void {
   loadRawBuffer('play');
   loadRawBuffer('shoot');
   loadRawBuffer('explode');
+  loadRawBuffer('project_click');
+  loadRawBuffer('general_click');
 }
 
 export function playSound(name: SoundName, volumeScale = 1): void {

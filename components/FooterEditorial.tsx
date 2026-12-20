@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { Github, Twitter, Mail, Copy, Check, ArrowUp, ArrowUpRight } from 'lucide-react';
+import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function FooterEditorial() {
@@ -19,16 +19,12 @@ export default function FooterEditorial() {
     setTimeout(() => setCopied(false), 2000);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer
       id="contact"
-      className="pt-16 pb-10 sm:pt-24 sm:pb-14 border-t border-zinc-200/50 dark:border-zinc-800/60"
+      className="pt-10 pb-6 sm:pt-14 sm:pb-7 lg:pt-16 border-t border-zinc-200/50 dark:border-zinc-800/60"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-8 sm:gap-10 lg:gap-16 items-end pb-10 sm:pb-14">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-6 sm:gap-8 lg:gap-16 items-end pb-7 sm:pb-9">
         <div className="flex flex-col gap-3 max-w-xl">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
             <span className="size-1.5 rounded-full bg-[#4668A8] dark:bg-[#527ED1]" />
@@ -75,52 +71,23 @@ export default function FooterEditorial() {
         </div>
       </div>
 
-      <div className="pt-6 border-t border-zinc-200/50 dark:border-zinc-800/50 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-zinc-500">
-        <div className="hidden md:block text-[11px] text-zinc-400 dark:text-zinc-500">
+      <div className="pt-4 border-t border-zinc-200/50 dark:border-zinc-800/50 flex items-center justify-center min-[701px]:justify-between gap-4 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+        <span className="text-center min-[701px]:text-left">
           Set in Instrument Serif &amp; Geist · 2.5D sprites by ply2d
-        </div>
+        </span>
 
-        <div className="flex items-center gap-2">
+        <div className="hidden min-[701px]:flex items-center gap-1.5 shrink-0">
+          <span>Found a bug or inconsistency? Report it on</span>
           <a
-            href="https://github.com/shubham-021"
+            href="https://github.com/shubham-021/portfolio/issues"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="p-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+            className="inline-flex items-center gap-0.5 text-zinc-600 dark:text-zinc-300 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:text-[#4668A8] dark:hover:text-[#527ED1] hover:decoration-[#4668A8] dark:hover:decoration-[#527ED1] transition-colors"
           >
-            <Github className="size-4" />
+            <span>GitHub Issues</span>
+            <ArrowUpRight className="size-3" />
           </a>
-          <a
-            href="https://x.com/ShubhamArka"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Twitter / X"
-            className="p-2 rounded-full border border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-          >
-            <Twitter className="size-4" />
-          </a>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200/80 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-          >
-            <span>Top</span>
-            <ArrowUp className="size-3.5" />
-          </button>
         </div>
-      </div>
-
-      <div className="hidden min-[701px]:flex items-center justify-center gap-1.5 mt-6 pt-5 border-t border-zinc-200/40 dark:border-zinc-800/40 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-        <span>Found a bug or inconsistency? Report it on</span>
-        <a
-          href="https://github.com/shubham-021/portfolio/issues"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-zinc-600 dark:text-zinc-300 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:text-[#4668A8] dark:hover:text-[#527ED1] hover:decoration-[#4668A8] dark:hover:decoration-[#527ED1] transition-colors"
-        >
-          <span>GitHub Issues</span>
-          <ArrowUpRight className="size-3" />
-        </a>
       </div>
     </footer>
   );
